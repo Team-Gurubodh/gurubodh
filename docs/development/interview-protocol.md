@@ -30,7 +30,7 @@ warrants reconsideration, and explain that evidence.
   Surface contradictory answers by stating the conflict and the affected work;
   do not silently choose one interpretation.
 - Distinguish required answers from optional preferences using the workflow's
-  [question classifications](slice-workflow.md#discovery-questions). Name
+  [question classifications](slice-workflow.md#handling-unanswered-questions). Name
   affected dependencies and the resolution point. For a nonblocking preference,
   explain why current work is independent and state any proposed default as an
   agent recommendation, not a maintainer decision.
