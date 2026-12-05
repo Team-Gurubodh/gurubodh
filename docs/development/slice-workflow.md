@@ -153,7 +153,7 @@ Clarifications that materially change the accepted contract must follow the vers
 
 If the linked proposal and clarifications cannot reconstruct the accepted design, publish a single consolidated version. Include an explicit supersession link and preserve the acceptance history. Link existing specifications instead of copying them.
 
-Classify remaining questions under [discovery questions](#discovery-questions). Publish and verify the complete design and its acceptance record before starting implementation.
+Classify remaining questions under [discovery questions](#handling-unanswered-questions). Publish and verify the complete design and its acceptance record before starting implementation.
 
 Independent work within the same slice may proceed only if the maintainer's accepted design explicitly covers it and no unresolved blocking question blocks it. The acceptance record must define that boundary. Future slices require their own concrete design records; linking this workflow alone is not enough.
 
