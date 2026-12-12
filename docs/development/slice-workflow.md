@@ -170,6 +170,17 @@ at most one consequential decision, stages 2 and 3 may be combined. Staging
 changes only the conversation; the published design record keeps the content
 required below.
 
+**Comprehension check (optional).** After the consolidated proposal and before
+acceptance, offer a short comprehension check when the slice adds abstractions,
+changes how components collaborate, or changes failure behavior, and whenever
+the maintainer asks for one. The maintainer may explain the design back in
+their own words, or answer two or three questions that ask them to predict how
+the system behaves in a specific scenario. The check supports understanding; it
+is not an assessment. A gap is a cue to explain further, or a sign that the
+proposal itself is unclear or wrong. The maintainer may decline, and declining
+does not affect acceptance. The check is neither an approval step nor a
+required issue record.
+
 Before finalizing the proposal, investigate compatibility, abstractions and their responsibilities, interfaces, failure semantics, persistence, operational behavior, and tradeoffs. Use [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md) and the [interview protocol](interview-protocol.md) to resolve key choices. Reuse settled answers and explain skipped topics. Handle routine technical details using existing conventions and the accepted design.
 
 Get explicit maintainer approval for the active slice's plan and design before starting implementation. Record the confirmation along with its source, subjects, versions, and scope under [requirements and approval](#requirements-and-approval). Spec approval does not count as design acceptance. You cannot skip or mark this review phase as not applicable.

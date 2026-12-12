@@ -102,6 +102,22 @@ to synthesize the discussion. For material revisions, follow
 [Requirements and Approval](../../../docs/development/slice-workflow.md#requirements-and-approval)
 and prepare the [revision format](../../../docs/development/templates/slice-records.md#material-revision).
 
+Before asking for acceptance, offer the optional comprehension check from
+[Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
+when it applies. Offer it once, in a sentence alongside the proposal, and do not
+repeat the offer if the maintainer declines.
+
+- For a prediction question, choose a concrete scenario on a path the slice
+  changes, preferably a failure or boundary case. Ask what the system does and
+  which component handles it. Avoid questions that can be answered by quoting
+  the proposal.
+- For an explain-back, ask for the main responsibilities and how they interact,
+  not a restatement of every review area.
+- Compare the answer with the design. Confirm what is right, explain any gap
+  with a `path:line` reference or a diagram, and say whether the gap points to
+  an unclear or incorrect proposal. If it does, revise the proposal before
+  acceptance.
+
 After acceptance, complete the design format's acceptance fields. Follow the
 publication paths in
 [Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review).
