@@ -162,7 +162,10 @@ abstractions and their responsibilities, how data and control flow between
 them, and which code calls which. Ground the explanation in the code with
 `path:line` references, and include a diagram (for example, Mermaid) when more
 than two components interact. Cover only what the slice touches or depends on,
-at a depth suited to the maintainer's familiarity. Shorten or skip the
+at a depth suited to the maintainer's familiarity.
+To judge familiarity, use your own private memory of the maintainer if you keep
+one; otherwise, ask the maintainer briefly before orienting. Do not record
+familiarity in the repository or in issues. Shorten or skip the
 orientation when the maintainer says the area is already familiar. Orientation
 is neither an approval step nor a required issue record. If it reveals a fact
 that contradicts an accepted requirement or decision, handle it as a new

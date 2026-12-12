@@ -95,7 +95,7 @@ Do not label a proposal accepted until the maintainer has accepted it.
 | ... | ... | ... | ... | ... |
 ~~~
 
-After explicit acceptance, fill all fields below. Follow the publication paths
+After explicit acceptance, fill all fields below. Follow the publication rules
 in [Interface Design Review](../slice-workflow.md#interface-design-review).
 For material contract changes, also use the [revision format](#material-revision).
 Publish the design block and this acceptance block together in one comment.

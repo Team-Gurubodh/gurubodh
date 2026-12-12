@@ -44,6 +44,12 @@ Use the investigation to prepare the orientation required by
 [Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
 before presenting design choices.
 
+- Check your private memory, if you keep one, for the maintainer's familiarity
+  with the area, recorded by GitHub handle, area, and level (new, partly
+  familiar, or familiar). If there is no entry, ask in one sentence. After the
+  orientation, implementation walkthrough, or comprehension check, update the
+  entry when the maintainer says their familiarity changed or the discussion
+  clearly shows it. Record only familiarity with project areas.
 - If the component has a [how-it-works guide](../../../docs/components/README.md),
   start from it and check it against the code. Note any drift for the
   reconciliation update.
@@ -122,7 +128,7 @@ repeat the offer if the maintainer declines.
   acceptance.
 
 After acceptance, complete the design format's acceptance fields. Follow the
-publication paths in
+publication rules in
 [Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review).
 Use [github-workflow](../github-workflow/SKILL.md#publish-specifications-and-decisions)
 to publish and verify the complete design and acceptance record before implementation.
