@@ -12,7 +12,7 @@ Follow maintainer instructions when they apply. For each kind of work, this file
 | This file | Entry route, authority, and essential repository rules |
 | [Slice workflow](docs/development/slice-workflow.md) | Github Issue lifecycle, collaboration, approval gates, coverage, verification, handoffs, and completion |
 | Relevant GitHub issue and discussion | Complete task scope, accepted designs, execution decisions, and evidence |
-| Applicable technical references | Architecture, schemas, interfaces, and component command . Seek permission from the maintainer before reading these documents.|
+| Applicable technical references | Architecture, schemas, interfaces, and component command . Seek permission from the maintainer before reading these documents. Exception: the [how-it-works guide](docs/components/README.md) of a component the issue touches may be read without asking.|
 | [GitHub conventions](docs/development/github-workflow.md) | Issue, branch, commit, PR, and cleanup mechanics |
 
 Skills, templates, tutorials, and indexes support these sources; they do not
@@ -41,6 +41,7 @@ skill discovery. Read only the technical references relevant to the task:
 | Targeted architecture and decision context | Start from the issue, accepted design, latest handoff, and relevant implementation. Do not routinely read [Architecture](docs/architecture.md) or browse [ADRs](docs/adr/README.md) and [decision records](docs/decisions/README.md). Consult a specific section or record when the issue or accepted design identifies it as applicable, or when a concrete unresolved question requires it.Ask maintainer if in doubt. |
 | Scope, roadmap, or priority decision | [Goals](docs/goals.md) |
 | Behavior near a known constraint | [Limitations](docs/limitations.md) |
+| How a touched component works internally | Its [how-it-works guide](docs/components/README.md), when one exists |
 
 ## Essential Rules
 

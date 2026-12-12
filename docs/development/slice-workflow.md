@@ -286,7 +286,13 @@ After every slice:
 1. Link evidence to the requirements it satisfies.
 2. Mark partial progress and remaining work explicitly.
 3. Identify uncovered requirements or new gaps and assign them to follow-up work. Get maintainer agreement before changing official scope.
-4. Pick the next slice from remaining requirements.
+4. Propose updates to the [how-it-works guide](../components/README.md) of each
+   component the slice changed, drawing on the slice's orientation and
+   implementation walkthrough. If the component has no guide, propose creating
+   one. After the maintainer approves the wording, include it in the slice's PR.
+   Skip this step when the slice did not change the component's layers,
+   abstractions, responsibilities, or main sequences.
+5. Pick the next slice from remaining requirements.
 
 After integration checks and cleanup, post a slice-completion comment in the slice issue. Include the slice ID, acceptance-criteria results, requirement mapping, current status, remaining parent work, and next steps.
 

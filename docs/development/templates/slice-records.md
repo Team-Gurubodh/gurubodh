@@ -150,6 +150,7 @@ not issue closure.
   recorded, commands/scenarios, observed results, verifier, exact skips,
   reasons, remaining uncertainty, and decisions:
 - Requirement reconciliation: satisfied, partial, outstanding, new gaps:
+- How-it-works guides: updated or created (link), or not needed:
 - Phase and slice outcome; remaining parent obligations:
 - Work location: branch, commit, PR; local/committed/published:
 - Milestones: implementation verifier and maintainer confirmation state;

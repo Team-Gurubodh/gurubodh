@@ -44,6 +44,9 @@ Use the investigation to prepare the orientation required by
 [Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
 before presenting design choices.
 
+- If the component has a [how-it-works guide](../../../docs/components/README.md),
+  start from it and check it against the code. Note any drift for the
+  reconciliation update.
 - Start from an entry point the maintainer recognizes, such as a CLI command,
   an API request, or a content import, and follow it through the layers the
   slice touches.
