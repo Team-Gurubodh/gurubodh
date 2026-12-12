@@ -5,6 +5,23 @@
 
 This document defines the required process for GitHub issues. The [AGENTS.md](../../AGENTS.md)  file delegates this responsibility here. Supporting skills explain how to carry out activities for the slice workflow. Supporting skills do not introduce policy or approval gates.
 
+## Purpose
+
+This workflow serves two goals:
+
+1. **Controlled delivery.** Work stays within accepted scope, decisions carry
+   explicit maintainer approval, and results are verified with recorded evidence.
+2. **Maintainer understanding.** Through each issue, the maintainer builds and
+   keeps a working understanding of Gurubodh's components, abstractions, and
+   layers, and of how they interact.
+
+Treat both as outcomes of the collaboration. An approval given without
+understanding what was approved satisfies the gate but misses the second goal.
+When presenting requirements, designs, and results, explain the relevant parts
+of the system, not only the change, at a depth suited to the maintainer's
+familiarity with the area. This goal guides how work is presented and discussed;
+it adds no approval gate beyond those defined below.
+
 ## Reading Route
 
 Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
@@ -32,7 +49,7 @@ A GitHub issue defines the overall scope. Break that scope into slices, advance 
 | Phase | A named stage of work within a slice. It produces a required outcome that enables further work. Examples include Planning and Interface Design. | A phase ends when you meet its required outcome and any acceptance gate. Interface design always needs maintainer acceptance. You may mark other phases not applicable if you record a reason. New findings may require you to revisit a phase. |
 | Session | A work session by a contributor or agent. It starts when you restore context and state an intended outcome. It ends with a handoff when you pause work or transfer responsibility. | A session ends at the recorded stop or handoff point, even if the active phase or slice remains incomplete. |
 
-A session can span multiple phases or slices, and a single slice can cover several sessions. A chat exchange or phase transition alone does not end a session. Always record a handoff when pausing or transferring work. Finally, ending a session does not mark a phase, slice, or issue as complete.
+A session can span multiple phases or slices, and a single slice can cover several sessions. A chat exchange or phase transition alone does not end a session. Always record a handoff when pausing or transferring work; the session's last record can serve as the handoff (see [Session Entry and Exit](#session-entry-and-exit)). Finally, ending a session does not mark a phase, slice, or issue as complete.
 
 ## Applicability
 
@@ -49,7 +66,19 @@ From your first session, record every session handoff as a comment in the GitHub
 
 Keep current slice designs, decisions, execution evidence, and handoffs in GitHub issues. When a slice has a sub-issue, follow the ownership split under [Lightweight Slice Checklist](#lightweight-slice-checklist). Do not keep duplicate execution records across the parent and sub-issue.
 
-Keep tentative proposals separate from accepted decisions. Maintain one current requirements coverage record in the parent issue. Record each complete design, decision, and verification result once in its owning issue. Future acceptance, completion, and handoff records should link to that source instead of repeating long narratives or evidence. Repeat only the essential current-state fields each record requires, even when unchanged. Otherwise, state only new facts or status updates.
+Keep tentative proposals separate from accepted decisions. Maintain one current requirements coverage record in the parent issue. Record each complete design, decision, and verification result once in its owning issue. Future acceptance, completion, and handoff records should link to that source instead of repeating long narratives or evidence.
+
+Each record states its required current-state fields and what is new. Do not
+restate unchanged decisions, evidence, or questions. Handoffs and completion
+records do not list what they supersede; the latest one is current.
+
+**One record per milestone.** Post one comment for each milestone instead of
+splitting related content: an accepted design (see
+[Interface Design Review](#interface-design-review)); a completed slice,
+covering verification, reconciliation, and completion (see
+[Slice Reconciliation](#slice-reconciliation)); and delivery, covering the merge
+and branch cleanup (see [Publication and Integration](#publication-and-integration)).
+A session that ends at a milestone uses that record as its handoff.
 
 A link alone cannot prove a new acceptance, verification result, or milestone. Always list the subject, version or revision, and current status next to the link.
 
@@ -84,7 +113,11 @@ Each key revision must list:
 
 Earlier approvals apply only to their original version and scope.
 
-For each publication, read back the saved record and compare it with your intended text. Check both the acceptance scope and any preserved content. A failed write is unsaved. A failed read-back leaves publication unverified.
+Read back every acceptance record (specification, plan, and design) and every
+edit to an issue body, and compare it with your intended text. Check both the
+acceptance scope and any preserved content. For other comments, such as
+handoffs, completion records, and delivery notes, confirming that the post
+succeeded, for example by its returned comment URL, is enough. A failed write is unsaved. A failed read-back leaves publication unverified.
 
 If a write or read-back fails:
 
@@ -113,12 +146,59 @@ An optional preference may include a proposed default, but silence does not make
 | Planning | Accepted specification; proposed slice outcome, exclusions, mapped requirements, acceptance criteria, uncertainties, and verification approach |
 | Interface design | Active-slice plan and concrete design explicitly accepted under [Interface Design Review](#interface-design-review); acceptance scope, approved optional items, and classified questions published and verified before implementation |
 | Test preparation | Reviewable success/failure cases, independent expectations, fixtures, and verification commands; executable tests where appropriate |
-| Implementation | Reviewable changes satisfying the agreed contract, with relevant checks passing |
+| Implementation | Reviewable changes satisfying the agreed contract, with relevant checks passing; an [implementation walkthrough](#implementation-walkthrough) given, or skipped at the maintainer's request |
 | Integration verification | Evidence using real applicable boundaries, reconciliation against parent requirements, and a slice-completion record; a session handoff only if the session also ends |
 
 ### Interface Design Review
 
-Before coding, inspect the current code and present your design in chat for maintainer review. Show the contract and the supporting code structure. Clearly mark existing behavior, proposed changes, and open questions.
+Before coding, inspect the current code. Orient the maintainer to the affected
+area as it works today, then present your design in chat for maintainer review.
+Show the contract and the supporting code structure. Clearly mark existing
+behavior, proposed changes, and open questions.
+
+**Orientation.** Before the proposal, explain in chat how the affected part of
+the system currently works: the components and layers involved, the main
+abstractions and their responsibilities, how data and control flow between
+them, and which code calls which. Ground the explanation in the code with
+`path:line` references, and include a diagram (for example, Mermaid) when more
+than two components interact. Cover only what the slice touches or depends on,
+at a depth suited to the maintainer's familiarity.
+To judge familiarity, use your own private memory of the maintainer if you keep
+one; otherwise, ask the maintainer briefly before orienting. Do not record
+familiarity in the repository or in issues. Shorten or skip the
+orientation when the maintainer says the area is already familiar. Orientation
+is neither an approval step nor a required issue record. If it reveals a fact
+that contradicts an accepted requirement or decision, handle it as a new
+finding under [requirements and approval](#requirements-and-approval).
+
+**Staged presentation.** Present the design in chat in three stages:
+
+1. **Orientation**, as described above.
+2. **Design decisions.** Present each consequential choice one at a time, or in
+   small groups of independent choices. Show the current code it affects, the
+   options and their consequences for the system, and your recommendation.
+   Routine details that follow existing conventions are not presented as
+   decisions.
+3. **Consolidated proposal.** Present one complete proposal that addresses
+   every review area below. State decisions agreed in stage 2 briefly instead
+   of repeating their discussion.
+
+Decisions agreed in stage 2 are inputs to the proposal, not separate
+acceptances; the maintainer accepts the consolidated proposal. When a slice has
+at most one consequential decision, stages 2 and 3 may be combined. Staging
+changes only the conversation; the published design record keeps the content
+required below.
+
+**Comprehension check (optional).** After the consolidated proposal and before
+acceptance, offer a short comprehension check when the slice adds abstractions,
+changes how components collaborate, or changes failure behavior, and whenever
+the maintainer asks for one. The maintainer may explain the design back in
+their own words, or answer two or three questions that ask them to predict how
+the system behaves in a specific scenario. The check supports understanding; it
+is not an assessment. A gap is a cue to explain further, or a sign that the
+proposal itself is unclear or wrong. The maintainer may decline, and declining
+does not affect acceptance. The check is neither an approval step nor a
+required issue record.
 
 Before finalizing the proposal, investigate compatibility, abstractions and their responsibilities, interfaces, failure semantics, persistence, operational behavior, and tradeoffs. Use [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md) and the [interview protocol](interview-protocol.md) to resolve key choices. Reuse settled answers and explain skipped topics. Handle routine technical details using existing conventions and the accepted design.
 
@@ -135,13 +215,20 @@ Get explicit maintainer approval for the active slice's plan and design before s
 
 Use a module or abstraction table with short signature sketches where helpful. Add a sequence diagram or interaction example to clarify how components collaborate. Show how the active slice changes behavior and code structure, referencing accepted requirements and existing contracts.
 
-Reference unchanged background details rather than repeating them. Describe new or changed contracts, responsibilities, failure behavior, compatibility, and key tradeoffs directly in the proposal. For major refactors, group repeated mechanical edits only if you name the affected functions, describe the shared transformation, and explain any changed contracts or failures. Include representative success and failure examples, but keep full test output in verification records.
+In the proposal, reference unchanged background details rather than repeating
+them; the orientation covers that background in conversation. Describe new or changed contracts, responsibilities, failure behavior, compatibility, and key tradeoffs directly in the proposal. For major refactors, group repeated mechanical edits only if you name the affected functions, describe the shared transformation, and explain any changed contracts or failures. Include representative success and failure examples, but keep full test output in verification records.
 
 Match detail to the slice's needs—there is no fixed word limit. Address every review area listed above. If an area seems unnecessary, explain why and ask the maintainer to approve skipping it. Record that approval in the issue. If prose-only changes require no code updates, state that no functions change. Finally, confirm when existing abstractions suffice instead of creating new ones to fill out the template.
 
-Incorporate the maintainer's feedback from chat. Before implementation, publish one complete, identified version of the accepted design in the parent or execution sub-issue under [Authoritative Records](#authoritative-records). If that complete proposal is already published and remains current, a brief acceptance comment can link to it. If the proposal exists only in chat, publish the full accepted design and append the acceptance fields below, or link to a separate acceptance record.
+Incorporate the maintainer's feedback from each stage.
+Before implementation, publish the accepted design once, in a single comment
+in the parent or execution sub-issue under
+[Authoritative Records](#authoritative-records) that contains the complete
+design and the acceptance fields below. Publish a proposed version only if the
+session pauses before acceptance; a later acceptance comment may then link to
+it while it remains current.
 
-Both publication paths must record:
+The acceptance record must include:
 - Maintainer confirmation and source
 - Accepted plan, design versions, and scope
 - Exact clarifications or changed sections
@@ -158,6 +245,26 @@ Classify remaining questions under [discovery questions](#handling-unanswered-qu
 Independent work within the same slice may proceed only if the maintainer's accepted design explicitly covers it and no unresolved blocking question blocks it. The acceptance record must define that boundary. Future slices require their own concrete design records; linking this workflow alone is not enough.
 
 If implementation reveals a material change to reviewed interfaces, responsibilities, or collaboration, pause to discuss the design and get approval for the updates. Update the issue record before making that change.
+
+### Implementation Walkthrough
+
+When implementation is complete, and before the PR is marked ready for review,
+walk the maintainer through the changes in chat against the accepted design.
+Where possible, follow the same path as the orientation. For each changed
+module, abstraction, or interface, show where the accepted design is realized,
+with `path:line` references. Call out:
+
+- Differences from the accepted design and their reasons. If a difference is
+  material, handle it as a material revision under
+  [requirements and approval](#requirements-and-approval) before publishing
+  the changes for review.
+- Code the design did not name, such as new helpers, modules, or configuration,
+  and why it was needed.
+- How the tests map to the accepted success and failure examples.
+
+Scale the walkthrough to the slice. Shorten or skip it when the maintainer says
+so. The walkthrough is neither an approval step nor a required issue record,
+and it does not replace verification evidence or PR review.
 
 ### Advancing Through Phases
 
@@ -204,13 +311,19 @@ After every slice:
 1. Link evidence to the requirements it satisfies.
 2. Mark partial progress and remaining work explicitly.
 3. Identify uncovered requirements or new gaps and assign them to follow-up work. Get maintainer agreement before changing official scope.
-4. Pick the next slice from remaining requirements.
+4. Propose updates to the [how-it-works guide](../components/README.md) of each
+   component the slice changed, drawing on the slice's orientation and
+   implementation walkthrough. If the component has no guide, propose creating
+   one. After the maintainer approves the wording, include it in the slice's PR.
+   Skip this step when the slice did not change the component's layers,
+   abstractions, responsibilities, or main sequences.
+5. Pick the next slice from remaining requirements.
 
-After integration checks and cleanup, post a slice-completion comment in the slice issue. Include the slice ID, acceptance-criteria results, requirement mapping, current status, remaining parent work, and next steps.
+After integration checks, post one slice-completion comment in the slice issue. It covers verification, reconciliation, and completion; do not post separate verification or reconciliation comments. Include the slice ID, acceptance-criteria results, requirement mapping, current status, remaining parent work, and next steps.
 
-Link to any earlier issue record that contains commands, test results, verifier name, skips with reasons, remaining uncertainty, and decisions. Include those details here only if you have not recorded them elsewhere. You do not need a separate verification comment. Briefly summarize new evidence or changed results and link to the source. Do not copy full test logs or long stories that exist elsewhere. This comment records that slice execution is complete. It does not end the session or close the issue.
+Link to any earlier issue record that contains commands, test results, verifier name, skips with reasons, remaining uncertainty, and decisions. Include those details here only if you have not recorded them elsewhere. Briefly summarize new evidence or changed results and link to the source. Do not copy full test logs or long stories that exist elsewhere. This comment records that slice execution is complete. It does not end the session or close the issue.
 
-If your session ends here, one comment can serve as both the slice-completion record and session handoff. Just include both sets of details and state clearly that the session is ending.
+If your session ends here, this comment also carries the session handoff; see [Session Entry and Exit](#session-entry-and-exit).
 
 ## Verification and Delivery Status
 
@@ -235,7 +348,8 @@ A slice may be ready for review while other issue requirements remain open. Prep
 
 Use `Refs #<issue-number>` until whole-issue review and maintainer approval authorize closure under [Whole-Issue Completion](#whole-issue-completion). Only then can you use a closing reference.
 
-Merge only after required checks and review pass. Agents need explicit maintainer instruction before merging, squashing, rebasing, or integrating into the target branch. Review approval, design acceptance, verification, publication, and issue closure do not count as instruction. After authorized integration, record delivery evidence and follow [branch cleanup](github-workflow.md#branch-cleanup).
+Merge only after required checks and review pass. Agents need explicit maintainer instruction before merging, squashing, rebasing, or integrating into the target branch. Review approval, design acceptance, verification, publication, and issue closure do not count as instruction. After authorized integration, follow [branch cleanup](github-workflow.md#branch-cleanup),
+then post one short delivery note with the merge evidence and cleanup result.
 
 ## Whole-Issue Completion
 
@@ -249,9 +363,24 @@ If the maintainer authorizes closure while publication or delivery is pending, r
 
 When you start, read the full primary issue, past discussion, accepted decisions, and latest handoff comment. Identify the current slice and phase, then state your session goal. Use existing decisions rather than re-opening them without new evidence.
 
-When you finish, post a handoff comment in the issue listed under [Authoritative Records](#authoritative-records). Provide a brief status update, including all of these fields even if they have not changed: active slice and phase; completion status for each; open requirement IDs, blockers, and questions with affected work; branch, commit, and PR status (local, committed, or published); separate verification, publication, and delivery milestones; pending spec, plan, design, verification, or closure decisions; and the exact next step. Clearly separate recorded acceptance from draft ideas, unsaved discussions, or unverified changes.
+When you finish, record a handoff in the issue listed under
+[Authoritative Records](#authoritative-records). If the session's last action
+posted a record, such as an acceptance, slice-completion, or delivery record,
+add a **Session ends** line and the handoff fields to that record instead of
+posting a separate comment. Otherwise, post a short handoff comment.
 
-Next, summarize what changed in this session: decisions, completed work, test results, and new or resolved questions. Link to detailed decisions and evidence recorded earlier, even from the same session. Only include commands, observed results, verifiers, skipped steps, remaining risks, and related decisions here if they are not recorded elsewhere; you do not need a separate verification comment. For unchanged items, link to the official records and note that they are unchanged rather than repeating the details. Your handoff must clearly state the current status and next step so the reader does not have to guess from links. This handoff ends the session, even if you stop halfway through a phase; a short conversation or phase shift alone does not mark the end.
+A handoff states: the active slice and phase; the work location (branch,
+commit, and PR, and whether changes are local, committed, or published); open
+blockers and pending maintainer decisions; and the exact next step. Add other
+fields, such as milestones, requirement status, or questions, only when they
+changed in this session. Clearly separate recorded acceptance from draft ideas,
+unsaved discussions, or unverified changes.
+
+Summarize what changed in this session in a few lines and link to detailed
+records instead of repeating them. Include commands, results, verifiers, skips,
+and risks only if they are not recorded elsewhere. The handoff ends the session,
+even if you stop halfway through a phase; a short conversation or phase shift
+alone does not mark the end.
 
 If your session covered multiple slices, list each slice and its final state. Post the specific handoff details in each execution issue, and link shared context instead of repeating it. If you posted a slice-completion comment earlier in the session, link to it from the handoff instead of retyping the evidence.
 

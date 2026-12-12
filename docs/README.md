@@ -47,6 +47,7 @@ task history, or pilot handoffs to get started.
 - [decisions/](./decisions/README.md) - operational, process, or product decisions that are not full ADRs.
 - [interfaces/](./interfaces/README.md) - lightweight interface contracts for data and workflow boundaries between subsystems.
 - [tasks/](./tasks/README.md) - existing task briefs and retained execution history; new handoffs belong in GitHub issue comments.
+- [components/](./components/README.md) - how-it-works guides for implemented components; they grow with slice work.
 
 ## Templates
 
@@ -65,6 +66,7 @@ Choose the appropriate home:
 | --- | --- |
 | High-level project navigation and common commands | Root README |
 | Component map, connections, data ownership, implementation status | [Architecture overview](architecture.md) |
+| Internal structure of one component: layers, abstractions, main sequences | [How-it-works guides](components/README.md) |
 | Rationale, tradeoffs, reconsideration triggers | [ADRs](adr/README.md) and [decisions](decisions/README.md) |
 | Operational, process, or product decisions | [Decisions](decisions/README.md) |
 | Cross-component semantics and consumer obligations | [Interface contracts](interfaces/README.md) |
