@@ -98,6 +98,7 @@ Do not label a proposal accepted until the maintainer has accepted it.
 After explicit acceptance, fill all fields below. Follow the publication paths
 in [Interface Design Review](../slice-workflow.md#interface-design-review).
 For material contract changes, also use the [revision format](#material-revision).
+Publish the design block and this acceptance block together in one comment.
 
 ~~~markdown
 ## S1 — Plan <version> and design <version> accepted
@@ -139,7 +140,7 @@ Keep record ownership consistent with
 
 Use after [integration and reconciliation](../slice-workflow.md#slice-reconciliation).
 That section defines the evidence to include or link. This records slice execution,
-not issue closure.
+not issue closure. It replaces separate verification and reconciliation comments.
 
 ~~~markdown
 ## S1 — Slice execution complete
@@ -160,27 +161,33 @@ not issue closure.
 
 ## Session Handoff
 
-Use at [session exit](../slice-workflow.md#session-entry-and-exit); that section
-defines required content and evidence links. If the session ends at slice completion,
-follow [Slice Reconciliation](../slice-workflow.md#slice-reconciliation)
-to combine the records.
+Use at [session exit](../slice-workflow.md#session-entry-and-exit). When the
+session's last record can carry the handoff, append these fields to it under a
+**Session ends** line instead of posting a separate comment.
 
 ~~~markdown
 ## Session handoff — <slice>
 
 This session is ending <at the stopping point / for transfer>.
 
-- Current state: slice/phase and completion state; outstanding requirement
-  IDs, blockers, and open questions/affected work; current coverage and design links:
-- Work location: branch/commit/PR; local, committed, or published state:
-- Milestones and gates: agent and maintainer implementation verification, publication, delivery;
-  recorded acceptance or draft/unsaved/unverified state with subject,
-  version, source/recovery action when relevant; pending maintainer decisions:
-- This session: completed work, new decisions, concise verification outcomes,
-  changed questions; link detailed records, including those from this session.
-  Where evidence is not already recorded, include commands/scenarios, observed
-  results, verifier, exact skips/reasons, uncertainty, and related decisions:
-- Unchanged earlier decisions/evidence/skips/questions: link current record,
-  or state none applies:
+- Slice and phase:
+- Work location: branch/commit/PR; local, committed, or published:
+- Blockers and pending maintainer decisions, or none:
+- This session: what changed, with links to detailed records:
+- Changed milestones, requirement status, or questions, or none:
+- Next action:
+~~~
+
+## Delivery Note
+
+Use after authorized integration and
+[branch cleanup](../github-workflow.md#branch-cleanup).
+
+~~~markdown
+## <S1 / issue> — Delivered
+
+- PR and merge commit:
+- Branch cleanup: remote and local branches removed, or what remains:
+- Remaining milestones, such as maintainer confirmation or closure, or none:
 - Next action:
 ~~~

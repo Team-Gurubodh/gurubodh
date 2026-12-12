@@ -78,15 +78,17 @@ after reconciliation; keep the session open if work continues.
 ## Pause or Transfer
 
 Compare the issue's recorded state with the checkout, commits, and PR. Fill the
-[handoff format](../../../docs/development/templates/slice-records.md#session-handoff)
-from that comparison. Follow
+[handoff fields](../../../docs/development/templates/slice-records.md#session-handoff)
+from that comparison, and append them to the session's last record when it can
+carry them. Follow
 [Session Entry and Exit](../../../docs/development/slice-workflow.md#session-entry-and-exit)
 for required content and evidence links, and
 [Authoritative Records](../../../docs/development/slice-workflow.md#authoritative-records)
 to select the issue that owns the handoff. Include enough branch/commit/PR
 information to locate work even when nothing has been committed or published.
 
-Post the handoff to its execution issue and verify the posted content. If issue
+Post the handoff, or the record carrying it, to its execution issue and confirm
+the post succeeded. If issue
 access fails, preserve the prepared text locally and report the unposted record
 and location; do not claim it was posted. Keep publication and delivery pending
 unless there is evidence for them.
