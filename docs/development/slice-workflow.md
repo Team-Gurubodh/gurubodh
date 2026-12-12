@@ -5,6 +5,23 @@
 
 This document defines the required process for GitHub issues. The [AGENTS.md](../../AGENTS.md)  file delegates this responsibility here. Supporting skills explain how to carry out activities for the slice workflow. Supporting skills do not introduce policy or approval gates.
 
+## Purpose
+
+This workflow serves two goals:
+
+1. **Controlled delivery.** Work stays within accepted scope, decisions carry
+   explicit maintainer approval, and results are verified with recorded evidence.
+2. **Maintainer understanding.** Through each issue, the maintainer builds and
+   keeps a working understanding of Gurubodh's components, abstractions, and
+   layers, and of how they interact.
+
+Treat both as outcomes of the collaboration. An approval given without
+understanding what was approved satisfies the gate but misses the second goal.
+When presenting requirements, designs, and results, explain the relevant parts
+of the system, not only the change, at a depth suited to the maintainer's
+familiarity with the area. This goal guides how work is presented and discussed;
+it adds no approval gate beyond those defined below.
+
 ## Reading Route
 
 Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
@@ -118,7 +135,22 @@ An optional preference may include a proposed default, but silence does not make
 
 ### Interface Design Review
 
-Before coding, inspect the current code and present your design in chat for maintainer review. Show the contract and the supporting code structure. Clearly mark existing behavior, proposed changes, and open questions.
+Before coding, inspect the current code. Orient the maintainer to the affected
+area as it works today, then present your design in chat for maintainer review.
+Show the contract and the supporting code structure. Clearly mark existing
+behavior, proposed changes, and open questions.
+
+**Orientation.** Before the proposal, explain in chat how the affected part of
+the system currently works: the components and layers involved, the main
+abstractions and their responsibilities, how data and control flow between
+them, and which code calls which. Ground the explanation in the code with
+`path:line` references, and include a diagram (for example, Mermaid) when more
+than two components interact. Cover only what the slice touches or depends on,
+at a depth suited to the maintainer's familiarity. Shorten or skip the
+orientation when the maintainer says the area is already familiar. Orientation
+is neither an approval step nor a required issue record. If it reveals a fact
+that contradicts an accepted requirement or decision, handle it as a new
+finding under [requirements and approval](#requirements-and-approval).
 
 Before finalizing the proposal, investigate compatibility, abstractions and their responsibilities, interfaces, failure semantics, persistence, operational behavior, and tradeoffs. Use [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md) and the [interview protocol](interview-protocol.md) to resolve key choices. Reuse settled answers and explain skipped topics. Handle routine technical details using existing conventions and the accepted design.
 
@@ -135,7 +167,8 @@ Get explicit maintainer approval for the active slice's plan and design before s
 
 Use a module or abstraction table with short signature sketches where helpful. Add a sequence diagram or interaction example to clarify how components collaborate. Show how the active slice changes behavior and code structure, referencing accepted requirements and existing contracts.
 
-Reference unchanged background details rather than repeating them. Describe new or changed contracts, responsibilities, failure behavior, compatibility, and key tradeoffs directly in the proposal. For major refactors, group repeated mechanical edits only if you name the affected functions, describe the shared transformation, and explain any changed contracts or failures. Include representative success and failure examples, but keep full test output in verification records.
+In the proposal, reference unchanged background details rather than repeating
+them; the orientation covers that background in conversation. Describe new or changed contracts, responsibilities, failure behavior, compatibility, and key tradeoffs directly in the proposal. For major refactors, group repeated mechanical edits only if you name the affected functions, describe the shared transformation, and explain any changed contracts or failures. Include representative success and failure examples, but keep full test output in verification records.
 
 Match detail to the slice's needs—there is no fixed word limit. Address every review area listed above. If an area seems unnecessary, explain why and ask the maintainer to approve skipping it. Record that approval in the issue. If prose-only changes require no code updates, state that no functions change. Finally, confirm when existing abstractions suffice instead of creating new ones to fill out the template.
 

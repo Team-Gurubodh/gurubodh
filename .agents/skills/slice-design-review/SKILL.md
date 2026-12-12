@@ -38,6 +38,29 @@ to [slice-session](../slice-session/SKILL.md) and pause dependent design until t
 affected requirement is settled and any revision accepted. Preserve unrelated
 accepted decisions.
 
+## Orient the Maintainer
+
+Use the investigation to prepare the orientation required by
+[Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
+before presenting design choices.
+
+- Start from an entry point the maintainer recognizes, such as a CLI command,
+  an API request, or a content import, and follow it through the layers the
+  slice touches.
+- For each abstraction on that path, state its responsibility and what it hands
+  to the next one, with a `path:line` reference.
+- Use a sequence or component diagram when more than two components interact.
+  Label each arrow with the data that crosses the boundary.
+- Name the constraints the current code places on the design, such as existing
+  contracts, shared state, and failure handling.
+- Mark inferences as inferences rather than inspected facts.
+- Stay on the relevant path. Link component READMEs or guides for wider
+  background instead of re-explaining them.
+
+Invite questions and corrections before moving to design choices. If the
+maintainer's understanding and the code disagree, resolve the difference with
+evidence before building the proposal on it.
+
 ## Prepare a Concrete Proposal
 
 Use the [design format](../../../docs/development/templates/slice-records.md#design-and-acceptance)
