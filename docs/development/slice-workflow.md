@@ -130,7 +130,7 @@ An optional preference may include a proposed default, but silence does not make
 | Planning | Accepted specification; proposed slice outcome, exclusions, mapped requirements, acceptance criteria, uncertainties, and verification approach |
 | Interface design | Active-slice plan and concrete design explicitly accepted under [Interface Design Review](#interface-design-review); acceptance scope, approved optional items, and classified questions published and verified before implementation |
 | Test preparation | Reviewable success/failure cases, independent expectations, fixtures, and verification commands; executable tests where appropriate |
-| Implementation | Reviewable changes satisfying the agreed contract, with relevant checks passing |
+| Implementation | Reviewable changes satisfying the agreed contract, with relevant checks passing; an [implementation walkthrough](#implementation-walkthrough) given, or skipped at the maintainer's request |
 | Integration verification | Evidence using real applicable boundaries, reconciliation against parent requirements, and a slice-completion record; a session handoff only if the session also ends |
 
 ### Interface Design Review
@@ -220,6 +220,26 @@ Classify remaining questions under [discovery questions](#handling-unanswered-qu
 Independent work within the same slice may proceed only if the maintainer's accepted design explicitly covers it and no unresolved blocking question blocks it. The acceptance record must define that boundary. Future slices require their own concrete design records; linking this workflow alone is not enough.
 
 If implementation reveals a material change to reviewed interfaces, responsibilities, or collaboration, pause to discuss the design and get approval for the updates. Update the issue record before making that change.
+
+### Implementation Walkthrough
+
+When implementation is complete, and before the PR is marked ready for review,
+walk the maintainer through the changes in chat against the accepted design.
+Where possible, follow the same path as the orientation. For each changed
+module, abstraction, or interface, show where the accepted design is realized,
+with `path:line` references. Call out:
+
+- Differences from the accepted design and their reasons. If a difference is
+  material, handle it as a material revision under
+  [requirements and approval](#requirements-and-approval) before publishing
+  the changes for review.
+- Code the design did not name, such as new helpers, modules, or configuration,
+  and why it was needed.
+- How the tests map to the accepted success and failure examples.
+
+Scale the walkthrough to the slice. Shorten or skip it when the maintainer says
+so. The walkthrough is neither an approval step nor a required issue record,
+and it does not replace verification evidence or PR review.
 
 ### Advancing Through Phases
 
