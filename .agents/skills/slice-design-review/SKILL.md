@@ -61,6 +61,26 @@ Invite questions and corrections before moving to design choices. If the
 maintainer's understanding and the code disagree, resolve the difference with
 evidence before building the proposal on it.
 
+## Walk Through Design Decisions
+
+Present the consequential choices found during investigation as stage 2 of the
+[staged presentation](../../../docs/development/slice-workflow.md#interface-design-review).
+
+- Order decisions so that each one builds on those already settled; present
+  foundational choices, such as where a responsibility lives, before dependent
+  ones, such as its signature or error handling.
+- Anchor each decision in the orientation: name the component or boundary it
+  affects and show the relevant current code with a `path:line` reference.
+- Describe each option by its effect on the system: what changes for callers,
+  data, failure handling, persistence, and later work. Recommend one and give
+  the reason.
+- Ask following the [interview protocol](../../../docs/development/interview-protocol.md#ask-and-follow-through).
+- After each answer, show its effect on the emerging design in a few lines,
+  and keep a short running list of agreed decisions.
+
+If a decision exposes a product question, handle it under
+[Investigate and Discover Design Choices](#investigate-and-discover-design-choices).
+
 ## Prepare a Concrete Proposal
 
 Use the [design format](../../../docs/development/templates/slice-records.md#design-and-acceptance)
@@ -75,7 +95,8 @@ Fill the format's question table using
 
 ## Discuss and Record
 
-Present the concrete proposal in chat and incorporate maintainer feedback.
+Present the consolidated proposal in chat as stage 3 and incorporate maintainer
+feedback.
 Use the [interview protocol](../../../docs/development/interview-protocol.md#synthesize-and-resume)
 to synthesize the discussion. For material revisions, follow
 [Requirements and Approval](../../../docs/development/slice-workflow.md#requirements-and-approval)

@@ -152,6 +152,24 @@ is neither an approval step nor a required issue record. If it reveals a fact
 that contradicts an accepted requirement or decision, handle it as a new
 finding under [requirements and approval](#requirements-and-approval).
 
+**Staged presentation.** Present the design in chat in three stages:
+
+1. **Orientation**, as described above.
+2. **Design decisions.** Present each consequential choice one at a time, or in
+   small groups of independent choices. Show the current code it affects, the
+   options and their consequences for the system, and your recommendation.
+   Routine details that follow existing conventions are not presented as
+   decisions.
+3. **Consolidated proposal.** Present one complete proposal that addresses
+   every review area below. State decisions agreed in stage 2 briefly instead
+   of repeating their discussion.
+
+Decisions agreed in stage 2 are inputs to the proposal, not separate
+acceptances; the maintainer accepts the consolidated proposal. When a slice has
+at most one consequential decision, stages 2 and 3 may be combined. Staging
+changes only the conversation; the published design record keeps the content
+required below.
+
 Before finalizing the proposal, investigate compatibility, abstractions and their responsibilities, interfaces, failure semantics, persistence, operational behavior, and tradeoffs. Use [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md) and the [interview protocol](interview-protocol.md) to resolve key choices. Reuse settled answers and explain skipped topics. Handle routine technical details using existing conventions and the accepted design.
 
 Get explicit maintainer approval for the active slice's plan and design before starting implementation. Record the confirmation along with its source, subjects, versions, and scope under [requirements and approval](#requirements-and-approval). Spec approval does not count as design acceptance. You cannot skip or mark this review phase as not applicable.
@@ -172,7 +190,7 @@ them; the orientation covers that background in conversation. Describe new or ch
 
 Match detail to the slice's needs—there is no fixed word limit. Address every review area listed above. If an area seems unnecessary, explain why and ask the maintainer to approve skipping it. Record that approval in the issue. If prose-only changes require no code updates, state that no functions change. Finally, confirm when existing abstractions suffice instead of creating new ones to fill out the template.
 
-Incorporate the maintainer's feedback from chat. Before implementation, publish one complete, identified version of the accepted design in the parent or execution sub-issue under [Authoritative Records](#authoritative-records). If that complete proposal is already published and remains current, a brief acceptance comment can link to it. If the proposal exists only in chat, publish the full accepted design and append the acceptance fields below, or link to a separate acceptance record.
+Incorporate the maintainer's feedback from each stage. Before implementation, publish one complete, identified version of the accepted design in the parent or execution sub-issue under [Authoritative Records](#authoritative-records). If that complete proposal is already published and remains current, a brief acceptance comment can link to it. If the proposal exists only in chat, publish the full accepted design and append the acceptance fields below, or link to a separate acceptance record.
 
 Both publication paths must record:
 - Maintainer confirmation and source
