@@ -56,6 +56,7 @@ class FakeTransport:
             text=json.dumps(self.payload, ensure_ascii=False),
             elapsed_seconds=0.25,
             usage={"input_tokens": 4},
+            answering_model=proofreading_settings().model,
         )
 
 

@@ -67,7 +67,11 @@ def compatibility_record(
 
 
 def _is_global_proofreading_failure(exc: ProofreadingError) -> bool:
-    return exc.code in {"missing_credentials", "missing_dependency"}
+    return exc.code in {
+        "missing_credentials",
+        "missing_dependency",
+        "model_mismatch",
+    }
 
 
 def _write_prep_audit(

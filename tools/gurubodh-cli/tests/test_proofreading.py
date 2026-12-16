@@ -28,9 +28,10 @@ class FakeTypes:
 
 
 class FakeResponse:
-    def __init__(self, payload):
+    def __init__(self, payload, model_version=None):
         self.text = json.dumps(payload, ensure_ascii=False)
         self.usage_metadata = None
+        self.model_version = model_version
 
 
 class FakeModels:
@@ -43,7 +44,7 @@ class FakeModels:
         response = next(self.responses)
         if isinstance(response, Exception):
             raise response
-        return FakeResponse(response)
+        return FakeResponse(response, kwargs.get("model"))
 
 
 class FakeClient:
