@@ -9,6 +9,7 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,6 +20,7 @@ from policy_fixtures import proofreading_settings, synthetic_source_fonts
 from synthetic_jobs import write_catalog
 from test_prep_subject_checkpoints import config, prepare_unicode, write_docx
 
+from gurubodh.errors import GurubodhError
 from gurubodh.lab_proofread import run_lab_proofread
 from gurubodh.locales import locale_spec
 from gurubodh.prep_subject_checkpoints import (
@@ -263,9 +265,12 @@ class PrepSubjectModelMismatchTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), value)
 
     def run_job(self, reader, *, overwrite=False, resume=False):
+        return self.run_job_for(self.job, reader, overwrite=overwrite, resume=resume)
+
+    def run_job_for(self, job, reader, *, overwrite=False, resume=False):
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             return run_resumable_prep_job(
-                self.job,
+                job,
                 "python3 -m gurubodh prep-subject",
                 overwrite,
                 resume,
@@ -391,6 +396,32 @@ class PrepSubjectModelMismatchTests(unittest.TestCase):
             chapters=["succeeded", "failed", "pending"],
             requests=1,
             reader=second,
+        )
+
+    def test_permanent_substitution_recovers_with_a_new_profile_and_overwrite(self):
+        self.run_expecting_mismatch(proofreader([MATCH, SUBSTITUTE, MATCH]))
+        new_settings = proofreading_settings(
+            model=SUBSTITUTE, min_request_interval_seconds=0
+        )
+        new_job = replace(self.job, proofreading_settings=new_settings)
+
+        # --resume refuses a checkpoint created with a different model.
+        refused = proofreader([MATCH], model=SUBSTITUTE)
+        with self.assertRaises(GurubodhError):
+            self.run_job_for(new_job, refused, resume=True)
+        self.assertEqual(requests_made(refused), 0)
+
+        # --overwrite with the new profile redoes every chapter and publishes.
+        recovered = proofreader([MATCH, MATCH, MATCH], model=SUBSTITUTE)
+        result = self.run_job_for(new_job, recovered, overwrite=True)
+        self.assertEqual(result["status"], "succeeded")
+        self.assertEqual(requests_made(recovered), 3)
+        self.assertEqual(recovered.client.models.calls, [SUBSTITUTE] * 3)
+        self.assertEqual(
+            self.chapter_states(), ["succeeded", "succeeded", "succeeded"]
+        )
+        self.assertTrue(
+            (self.subject / "chapters" / "chapter_content_manifest.json").is_file()
         )
 
     def test_overwrite_keeps_new_successes_and_previous_published_content(self):
