@@ -73,4 +73,4 @@ is plain text. Set `NO_COLOR` to any value to disable color explicitly.
 
 ## Documentation map
 
-The [CLI documentation index](docs/README.md) is the entry point for focused guides, operational runbooks, concepts, and reference material. Documentation and `gurubodh --help` describe the currently supported command surface.
+The [CLI documentation index](docs/README.md) is the entry point for focused guides, operational runbooks, concepts, and reference material. Documentation and `gurubodh --help` describe the currently supported command surface. For how the proofreading path works internally, see [how it works](../../docs/components/gurubodh-cli.md).

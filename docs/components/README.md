@@ -38,7 +38,7 @@ the code is authoritative; correct the guide through the relevant issue.
 
 | Component | Guide | Last updated by |
 | --- | --- | --- |
-| — | No guides yet. The first slice that changes a component creates its guide. | — |
+| Gurubodh CLI (proofreading path) | [How it works](gurubodh-cli.md) | #399, slice S1 |
 
 When a guide is created, add its row here and link it from the component's row
 in the [architecture overview](../architecture.md#components) and from the
