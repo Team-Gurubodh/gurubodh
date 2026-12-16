@@ -147,10 +147,16 @@ class GeminiTransport:
         if "error" in result:
             raise result["error"]
         response = result["response"]
+        answering_model = getattr(response, "model_version", None)
         return RawProofreadingResponse(
             text=response.text,
             elapsed_seconds=elapsed,
             usage=_usage_summary(getattr(response, "usage_metadata", None)),
+            answering_model=(
+                answering_model
+                if isinstance(answering_model, str) and answering_model
+                else None
+            ),
         )
 
 

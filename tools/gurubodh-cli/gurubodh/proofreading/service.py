@@ -27,6 +27,29 @@ class RawProofreadingResponse:
     text: str
     elapsed_seconds: float
     usage: dict[str, int] | None
+    # The model the provider reports as having answered; None when it named none.
+    answering_model: str | None = None
+
+
+_MODEL_NAME_LIMIT = 60
+
+
+def _model_mismatch_message(requested: str, answered: str | None) -> str:
+    """Name both models and the recovery steps within the 500-character audit limit."""
+    answered_text = (
+        "no model name"
+        if answered is None
+        else f"model '{answered[:_MODEL_NAME_LIMIT]}'"
+    )
+    return (
+        f"Gemini answered with {answered_text}, not the requested "
+        f"'{requested[:_MODEL_NAME_LIMIT]}'. Nothing was published. "
+        "Check https://aistudio.google.com/docs/deprecations. "
+        "If it lists no routing, rerun with --resume and the same profile. "
+        "To accept a new model, add a profile, test it with "
+        "lab proofread --proofreading-profile <ID>, then run "
+        "prep-subject --proofreading-profile <ID> --overwrite."
+    )
 
 
 class ProofreadingTransport(Protocol):
@@ -121,6 +144,13 @@ class ProofreadingService:
                     }
                 )
                 try:
+                    if response.answering_model != self.settings.model:
+                        raise ProofreadingError(
+                            "model_mismatch",
+                            _model_mismatch_message(
+                                self.settings.model, response.answering_model
+                            ),
+                        )
                     validated = parse_structured_response(
                         response.text,
                         text,
@@ -128,7 +158,7 @@ class ProofreadingService:
                     )
                 except ProofreadingError as exc:
                     # The request itself completed even if its response violated
-                    # the proofreading contract.
+                    # the proofreading contract or came from another model.
                     exc.request_attempts = attempts
                     exc.successful_request_attempts = 1
                     exc.request_diagnostics = safe_request_diagnostics(

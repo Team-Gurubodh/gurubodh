@@ -48,6 +48,7 @@ def generate_content(*, contents, model, config):
     return SimpleNamespace(
         text=json.dumps({"corrected_text": source, "edits": []}),
         usage_metadata=None,
+        model_version=model,
     )
 
 
