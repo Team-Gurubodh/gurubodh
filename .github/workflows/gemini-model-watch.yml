@@ -1,0 +1,66 @@
+name: Gemini Model Watch
+
+# Issue #400. Warns when a Gemini model used by a proofreading profile has a
+# shutdown date or replacement on Google's deprecations page. It never calls
+# the Gemini API. The scheduled run only reads the page and opens issues.
+
+on:
+  schedule:
+    - cron: "0 5 * * 3"
+  workflow_dispatch:
+    inputs:
+      extra_model:
+        description: "Also watch this model for this run only (to exercise issue creation)"
+        required: false
+        default: ""
+        type: string
+  pull_request:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/gemini-model-watch.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run the watcher tests
+        run: python -m unittest discover -s .github/scripts/tests -v
+
+  watch:
+    name: Check deprecations
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: gemini-model-watch
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      EXTRA_MODEL: ${{ inputs.extra_model }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check watched models
+        run: python .github/scripts/gemini_model_watch.py --extra-model "$EXTRA_MODEL"
