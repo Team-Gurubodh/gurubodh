@@ -5,90 +5,24 @@ description: Restore Gurubodh issue work, discover requirements, prepare specifi
 
 # Slice Session
 
-Use the [slice workflow](../../../docs/development/slice-workflow.md) as the
-process authority. This skill helps restore and record context.
+The [slice workflow](../../../docs/development/slice-workflow.md) sets the rules; this is how to restore and record context.
 
 ## Start or Resume
 
-1. Read the complete issue and available discussion, accepted decisions, and
-   latest handoff. If the slice has a sub-issue, read its execution records and
-   the linked parent coverage. Use [github-workflow](../github-workflow/SKILL.md)
-   for retrieval and issue operations.
-2. Inspect the branch, worktree, commits, and any PR named in the handoff. Compare
-   recorded state with actual files; preserve unrelated or uncommitted work.
-3. Identify the active slice, phase, and remaining parent requirements. State
-   the intended session outcome. Distinguish proposals from accepted designs;
-   locate the acceptance boundary and unresolved questions before selecting work.
-4. Use the workflow's [activity route](../../../docs/development/slice-workflow.md#reading-route)
-   for the current phase. Resume accepted work without requesting the same
-   acceptance again; changed designs follow the design-review route.
+1. Follow [Session Entry](../../../docs/development/slice-workflow.md#session-entry-and-exit). With a sub-issue, read it and the parent's coverage. Use [github-workflow](../github-workflow/SKILL.md) for issue operations.
+2. Compare the handoff with the actual branch, worktree, commits, and PR. Preserve unrelated and uncommitted work.
+3. Find where acceptance stops and which questions are open, then pick the work and follow the [reading route](../../../docs/development/slice-workflow.md#reading-route).
 
 ## Discover Requirements and Plan Coverage
 
-For new or materially revised scope, read the shared
-[interview protocol](../../../docs/development/interview-protocol.md). Inspect
-issue discussion, accepted decisions, relevant documentation, and implementation
-facts. For an already specified issue, ask only about material gaps or
-contradictions; do not ask the maintainer to repeat established answers.
+For new or materially revised scope, use the [interview protocol](../../../docs/development/interview-protocol.md) and cover the dimensions in [Requirements and Approval](../../../docs/development/slice-workflow.md#requirements-and-approval). Ask only about real gaps.
 
-Account for these dimensions in the synthesis, linking established answers and
-explaining inapplicability:
-
-| Dimension | What to establish |
-| --- | --- |
-| Problem and users | Affected users and the problem they need solved. |
-| User journey | Trigger, user actions, and expected sequence of outcomes. |
-| Success criteria | Observable conditions that establish success. |
-| Boundaries | Included work, exclusions, and proposed deferrals. |
-| Inputs and outputs | Data, its source, and resulting data or behavior. |
-| Failure behavior | Outcomes for invalid input, dependency failure, interruption, and partial success. |
-| Constraints | Compatibility, performance, operations, privacy, and cost limits. |
-| Acceptance examples | Representative success, failure, and boundary cases. |
-
-Prepare a versioned [specification](../../../docs/development/templates/slice-records.md#requirements-specification)
-with stable requirement IDs, constraints, exclusions, acceptance criteria,
-examples, and classified questions. Follow the workflow's
-[approval sequence](../../../docs/development/slice-workflow.md#requirements-and-approval),
-then use [github-workflow](../github-workflow/SKILL.md) to publish and verify the
-accepted record. A proposal saved before acceptance remains a draft. If design
-exposes a product question, revise only affected requirements and preserve
-unrelated accepted decisions.
-
-From the accepted scope, prepare each proposed slice's outcome, exclusions,
-mapped requirements, acceptance criteria, uncertainties, and verification approach using
-[parent coverage format](../../../docs/development/templates/slice-records.md#parent-coverage-and-slice-plan).
-Include constraints from the full issue, not just its acceptance checkboxes.
-Use [slice-design-review](../slice-design-review/SKILL.md) to develop the active
-slice's plan and concrete design for acceptance; the roadmap does not approve
-future designs.
+Write a versioned [specification](../../../docs/development/templates/slice-records.md#requirements-specification), get it approved, and publish it through [github-workflow](../github-workflow/SKILL.md#publish-specifications-and-decisions). Then propose slices in the [coverage format](../../../docs/development/templates/slice-records.md#parent-coverage-and-slice-plan), and design the active one with [slice-design-review](../slice-design-review/SKILL.md).
 
 ## Keep Execution Records Useful
 
-Update the existing parent coverage instead of starting another checklist.
-Preserve stable IDs when splitting work. Link sub-issue execution evidence back
-to the parent summary using the workflow's
-[ownership split](../../../docs/development/workflow/planning.md#lightweight-slice-checklist).
-
-At a phase transition, compare the actual outcome with the
-[phase table](../../../docs/development/slice-workflow.md#phase-outcomes).
-Record evidence, skips, and remaining work where the workflow calls for them.
-Use the [slice-completion format](../../../docs/development/templates/slice-records.md#slice-completion)
-after reconciliation; keep the session open if work continues.
+Update the existing coverage checklist rather than starting another, and keep IDs stable. At each phase change, check the [phase outcome](../../../docs/development/slice-workflow.md#phase-outcomes) and record evidence, skips, and remaining work. After reconciliation, use the [slice-completion format](../../../docs/development/templates/slice-records.md#slice-completion).
 
 ## Pause or Transfer
 
-Compare the issue's recorded state with the checkout, commits, and PR. Fill the
-[handoff fields](../../../docs/development/templates/slice-records.md#session-handoff)
-from that comparison, and append them to the session's last record when it can
-carry them. Follow
-[Session Entry and Exit](../../../docs/development/slice-workflow.md#session-entry-and-exit)
-for required content and evidence links, and
-[Authoritative Records](../../../docs/development/slice-workflow.md#authoritative-records)
-to select the issue that owns the handoff. Include enough branch/commit/PR
-information to locate work even when nothing has been committed or published.
-
-Post the handoff, or the record carrying it, to its execution issue and confirm
-the post succeeded. If issue
-access fails, preserve the prepared text locally and report the unposted record
-and location; do not claim it was posted. Keep publication and delivery pending
-unless there is evidence for them.
+Compare recorded state with the checkout, commits, and PR, then fill the [handoff fields](../../../docs/development/templates/slice-records.md#session-handoff) as [Session Exit](../../../docs/development/slice-workflow.md#session-entry-and-exit) describes. Confirm the post succeeded. If it fails, save the text locally and report that it is unposted.
