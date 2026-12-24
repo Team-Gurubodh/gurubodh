@@ -18,7 +18,7 @@ command examples in workflow order.
   for planning, design review, implementation, verification, and handoffs.
 - Find durable documentation owners in the [documentation index](docs/README.md#documentation-maintenance).
 - Use the component's documented checks and record evidence under
-  [verification](docs/development/slice-workflow.md#verification-and-delivery-status).
+  [verification](docs/development/workflow/verification.md#verification-and-delivery-status).
 - Follow the repository's [scope, branch, and secret protections](AGENTS.md#essential-rules).
 
 ## Prepare Review
@@ -26,5 +26,5 @@ command examples in workflow order.
 Use [Conventional Commits](docs/development/conventional-commits.md) and the
 [PR template](.github/PULL_REQUEST_TEMPLATE.md). Follow
 [PR conventions](docs/development/github-workflow.md#pull-requests) and the
-workflow's [publication, integration](docs/development/slice-workflow.md#publication-and-integration),
-and [completion conditions](docs/development/slice-workflow.md#whole-issue-completion).
+workflow's [publication, integration](docs/development/workflow/publish-and-close.md#publication-and-integration),
+and [completion conditions](docs/development/workflow/publish-and-close.md#whole-issue-completion).

@@ -16,7 +16,7 @@ The summary should be short, imperative, and lowercase unless it contains a prop
 Issue references in commit messages and PR titles follow
 [GitHub conventions](github-workflow.md#commits). Examples use illustrative
 issue numbers; use the issue that owns your change. PR descriptions follow the
-workflow's [closing-reference conditions](slice-workflow.md#publication-and-integration).
+workflow's [closing-reference conditions](workflow/publish-and-close.md#publication-and-integration).
 
 ## Common Types
 

@@ -5,7 +5,7 @@ description: Investigate Gurubodh implementation, discover consequential design 
 
 # Slice Design Review
 
-The [interface design review](../../../docs/development/slice-workflow.md#interface-design-review)
+The [interface design review](../../../docs/development/workflow/design-review.md#interface-design-review)
 defines the required review areas, acceptance gate, and question handling.
 This skill helps produce the review; it does not add approval requirements.
 
@@ -41,7 +41,7 @@ accepted decisions.
 ## Orient the Maintainer
 
 Use the investigation to prepare the orientation required by
-[Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
+[Interface Design Review](../../../docs/development/workflow/design-review.md#interface-design-review)
 before presenting design choices.
 
 - Check your private memory, if you keep one, for the maintainer's familiarity
@@ -73,7 +73,7 @@ evidence before building the proposal on it.
 ## Walk Through Design Decisions
 
 Present the consequential choices found during investigation as stage 2 of the
-[staged presentation](../../../docs/development/slice-workflow.md#interface-design-review).
+[staged presentation](../../../docs/development/workflow/design-review.md#interface-design-review).
 
 - Order decisions so that each one builds on those already settled; present
   foundational choices, such as where a responsibility lives, before dependent
@@ -94,7 +94,7 @@ If a decision exposes a product question, handle it under
 
 Use the [design format](../../../docs/development/templates/slice-records.md#design-and-acceptance)
 to turn the inspected facts and discovery results into a concrete proposal.
-Follow [Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
+Follow [Interface Design Review](../../../docs/development/workflow/design-review.md#interface-design-review)
 for required content, presentation guidance, and approval to omit review items.
 Use pseudocode when it clarifies consequential changes.
 For instruction-only work, show the proposed wording and resulting records.
@@ -112,7 +112,7 @@ to synthesize the discussion. For material revisions, follow
 and prepare the [revision format](../../../docs/development/templates/slice-records.md#material-revision).
 
 Before asking for acceptance, offer the optional comprehension check from
-[Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review)
+[Interface Design Review](../../../docs/development/workflow/design-review.md#interface-design-review)
 when it applies. Offer it once, in a sentence alongside the proposal, and do not
 repeat the offer if the maintainer declines.
 
@@ -129,7 +129,7 @@ repeat the offer if the maintainer declines.
 
 After acceptance, complete the design format's acceptance fields. Follow the
 publication rules in
-[Interface Design Review](../../../docs/development/slice-workflow.md#interface-design-review).
+[Interface Design Review](../../../docs/development/workflow/design-review.md#interface-design-review).
 Use [github-workflow](../github-workflow/SKILL.md#publish-specifications-and-decisions)
 to publish and verify the complete design and acceptance record before implementation.
 On resumption, compare new findings with that record; apply the same review

@@ -69,7 +69,7 @@ intended files, review the staged diff, and use the repository's
 Prepare the full [PR template](../../../.github/PULL_REQUEST_TEMPLATE.md).
 Describe the concrete change, slice scope, actual checks/skips, documentation,
 and outstanding requirements; link issue evidence. Select the issue reference
-under [publication and integration](../../../docs/development/slice-workflow.md#publication-and-integration).
+under [publication and integration](../../../docs/development/workflow/publish-and-close.md#publication-and-integration).
 Publish within the user's authorization, marking unfinished work as draft.
 Verify the branch, PR URL, title/body, and check results after publication.
 
@@ -87,14 +87,14 @@ artifacts and report any blocked publication or verification accurately.
 
 ## Integrate, Clean Up, and Close
 
-Consult [integration authorization](../../../docs/development/slice-workflow.md#publication-and-integration)
+Consult [integration authorization](../../../docs/development/workflow/publish-and-close.md#publication-and-integration)
 and current required checks/review before any integration action. After an
 authorized merge, verify its result and follow
 [branch cleanup](../../../docs/development/github-workflow.md#branch-cleanup).
 Compare intended work with the merged result before deleting branches,
 especially after a squash merge or additional local commits.
 
-For closure, use [whole-issue completion](../../../docs/development/slice-workflow.md#whole-issue-completion).
+For closure, use [whole-issue completion](../../../docs/development/workflow/publish-and-close.md#whole-issue-completion).
 Record delivery, completion instructions, and pending milestones as applicable;
 verify the resulting issue and board state. Command examples are in the optional
 [CLI tutorial](../../../docs/development/git-github-cli-workflow-tutorial.md).

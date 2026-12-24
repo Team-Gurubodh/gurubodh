@@ -6,7 +6,7 @@ maintainers and agents can orient themselves before changing it.
 </doc_index>
 
 Guides grow with slice work: at
-[slice reconciliation](../development/slice-workflow.md#slice-reconciliation),
+[slice reconciliation](../development/workflow/verification.md#slice-reconciliation),
 the agent proposes updates for each component the slice changed. A component
 without a guide has not been described yet. If a guide and the code disagree,
 the code is authoritative; correct the guide through the relevant issue.

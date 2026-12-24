@@ -40,6 +40,7 @@ task history, or pilot handoffs to get started.
 - [Slice record formats](development/templates/slice-records.md) - specifications, coverage, plan/design acceptance, revisions, and execution records.
 - [development/](./development/README.md) - contributor workflow guides for GitHub, pull requests, and Conventional Commits.
 - [Slice workflow](./development/slice-workflow.md) - mandatory execution workflow for all GitHub issues, including phase outcomes, coverage, and session handoffs.
+- Slice workflow phase files: [planning](./development/workflow/planning.md), [design review](./development/workflow/design-review.md), [implementation and verification](./development/workflow/verification.md), and [publishing and closing](./development/workflow/publish-and-close.md).
 
 ## Records
 

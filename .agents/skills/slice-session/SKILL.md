@@ -67,7 +67,7 @@ future designs.
 Update the existing parent coverage instead of starting another checklist.
 Preserve stable IDs when splitting work. Link sub-issue execution evidence back
 to the parent summary using the workflow's
-[ownership split](../../../docs/development/slice-workflow.md#lightweight-slice-checklist).
+[ownership split](../../../docs/development/workflow/planning.md#lightweight-slice-checklist).
 
 At a phase transition, compare the actual outcome with the
 [phase table](../../../docs/development/slice-workflow.md#phase-outcomes).
