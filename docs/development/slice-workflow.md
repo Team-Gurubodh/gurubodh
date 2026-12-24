@@ -24,19 +24,27 @@ it adds no approval gate beyond those defined below.
 
 ## Reading Route
 
-Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
+Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. Before you start an activity, read the phase file named for it below, if any. Phase files are part of this workflow and have the same authority. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
 
-| Activity | Skill and references |
-| --- | --- |
-| Start, resume, or pause | [slice-session](../../.agents/skills/slice-session/SKILL.md); complete issue/discussion, accepted decisions, latest handoff; [session requirements](#session-entry-and-exit) |
-| Discover requirements and plan coverage | slice-session; [requirements and approval](#requirements-and-approval), [interview protocol](interview-protocol.md), [coverage](workflow/planning.md#requirement-coverage), applicable goals/contracts |
-| Review initial or materially changed design | [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md); [design contract](workflow/design-review.md#interface-design-review), existing implementation and applicable technical references |
-| Prepare tests and implement | [phase outcomes](#phase-outcomes), accepted design and questions; component README and relevant contracts/tests |
-| Verify and reconcile | [verification](workflow/verification.md#verification-and-delivery-status), [reconciliation](workflow/verification.md#slice-reconciliation); component verification commands and real integration boundaries |
-| Operate on issues, branches, commits, Projects, or PRs | [github-workflow](../../.agents/skills/github-workflow/SKILL.md), [GitHub conventions](github-workflow.md); optional [command tutorial](git-github-cli-workflow-tutorial.md) |
-| Publish, integrate, or close | github-workflow; [publication and integration](workflow/publish-and-close.md#publication-and-integration), [whole-issue completion](workflow/publish-and-close.md#whole-issue-completion) |
+| Activity | Read first | Skill and references |
+| --- | --- | --- |
+| Start, resume, or pause | None | [slice-session](../../.agents/skills/slice-session/SKILL.md); complete issue/discussion, accepted decisions, latest handoff; [session requirements](#session-entry-and-exit) |
+| Discover requirements and plan coverage | [`planning.md`](workflow/planning.md) | slice-session; [requirements and approval](#requirements-and-approval), [interview protocol](interview-protocol.md), [coverage](workflow/planning.md#requirement-coverage), applicable goals/contracts |
+| Review initial or materially changed design | [`design-review.md`](workflow/design-review.md) | [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md); [design contract](workflow/design-review.md#interface-design-review), existing implementation and applicable technical references |
+| Prepare tests and implement | [`verification.md`](workflow/verification.md) | [phase outcomes](#phase-outcomes), accepted design and questions; component README and relevant contracts/tests |
+| Verify and reconcile | [`verification.md`](workflow/verification.md) | [verification](workflow/verification.md#verification-and-delivery-status), [reconciliation](workflow/verification.md#slice-reconciliation); component verification commands and real integration boundaries |
+| Operate on issues, branches, commits, Projects, or PRs | None | [github-workflow](../../.agents/skills/github-workflow/SKILL.md), [GitHub conventions](github-workflow.md); optional [command tutorial](git-github-cli-workflow-tutorial.md) |
+| Publish, integrate, or close | [`publish-and-close.md`](workflow/publish-and-close.md) | github-workflow; [publication and integration](workflow/publish-and-close.md#publication-and-integration), [whole-issue completion](workflow/publish-and-close.md#whole-issue-completion) |
 
-Use the required [record formats](templates/slice-records.md) for specifications, coverage, plan/design acceptance, slice completion, and handoffs. The sections below outline this content. Formats are simple aids, not extra gates.
+Use the required [record formats](templates/slice-records.md) for specifications, coverage, plan/design acceptance, slice completion, and handoffs. This workflow and its phase files outline this content. Formats are simple aids, not extra gates.
+
+### Gates
+
+These gates always apply. Their full rules are in the linked sections.
+
+- No implementation before the active slice's plan and design are accepted, published and verified. Material design changes return to design review. ([Interface Design Review](workflow/design-review.md#interface-design-review))
+- No merge, squash, rebase or integration into the target branch without explicit maintainer instruction. ([Publication and Integration](workflow/publish-and-close.md#publication-and-integration))
+- No issue closure until the maintainer confirms "implementation verified" and instructs closure. ([Whole-Issue Completion](workflow/publish-and-close.md#whole-issue-completion))
 
 ## Core Terms and Their Relationship
 

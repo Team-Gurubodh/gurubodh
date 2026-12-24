@@ -10,7 +10,7 @@ Follow maintainer instructions when they apply. For each kind of work, this file
 | Source | Owns |
 | --- | --- |
 | This file | Entry route, authority, and essential repository rules |
-| [Slice workflow](docs/development/slice-workflow.md) | Github Issue lifecycle, collaboration, approval gates, coverage, verification, handoffs, and completion |
+| [Slice workflow](docs/development/slice-workflow.md) and its [phase files](docs/development/workflow/), which have the same authority | Github Issue lifecycle, collaboration, approval gates, coverage, verification, handoffs, and completion |
 | Relevant GitHub issue and discussion | Complete task scope, accepted designs, execution decisions, and evidence |
 | Applicable technical references | Architecture, schemas, interfaces, and component command . Seek permission from the maintainer before reading these documents. Exception: the [how-it-works guide](docs/components/README.md) of a component the issue touches may be read without asking.|
 | [GitHub conventions](docs/development/github-workflow.md) | Issue, branch, commit, PR, and cleanup mechanics |
@@ -26,7 +26,9 @@ affected work. Do not infer authorization from historical records.
 - **GitHub issue work**, including planning and investigation: read the
   [slice workflow](docs/development/slice-workflow.md), then
   [slice-session](.agents/skills/slice-session/SKILL.md). Follow that route to
-  the issue, accepted decisions, latest handoff, and current phase's resources.
+  the issue, accepted decisions, latest handoff, and current phase's resources. Before
+  starting a phase, read its file as named in the workflow's
+  [Reading Route](docs/development/slice-workflow.md#reading-route).
 - **Tracked-file or repository-state change without an issue:** stop before
   changing the repository and ask whether to create an issue. Then use the
   issue-work route.
