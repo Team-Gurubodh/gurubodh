@@ -32,7 +32,7 @@ Select the template matching the work:
 
 Describe the problem, intended outcome, affected area, acceptance criteria,
 and verification. Templates help describe work; scope includes the entire
-issue and its discussion under the [coverage rules](slice-workflow.md#requirement-coverage).
+issue and its discussion under the [coverage rules](workflow/planning.md#requirement-coverage).
 For bug work, reproduce the problem where practical before changing behavior.
 
 ## Projects Tracking
@@ -77,7 +77,7 @@ sections and completing applicable content. Include the issue reference,
 change and scope, verification results/skips, documentation changes, reviewer
 guidance, and links to issue evidence. Check boxes only for work actually done.
 Use the reference permitted by
-[publication and integration](slice-workflow.md#publication-and-integration).
+[publication and integration](workflow/publish-and-close.md#publication-and-integration).
 
 A PR can advance a slice without satisfying the whole issue. State remaining
 requirements and whether the PR is a draft. Keep follow-up commits on its branch.
@@ -89,7 +89,7 @@ and absence of secrets or local-only files.
 Inspect current GitHub rules for required checks and review; workflow files
 alone do not establish branch protection. See [automation](automation.md).
 Prefer squash merge for small PRs unless maintainers choose otherwise, subject
-to the workflow's [integration authorization](slice-workflow.md#publication-and-integration).
+to the workflow's [integration authorization](workflow/publish-and-close.md#publication-and-integration).
 
 ## Branch Cleanup
 

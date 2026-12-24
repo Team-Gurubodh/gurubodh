@@ -77,7 +77,7 @@ For example, CMS changes use the [CMS guide](../../apps/gurubodh-cms/README.md);
 these documentation commands alone do not verify application behavior.
 
 Record actual evidence and skips, reconcile requirements, and post a completion
-record when the [slice criteria](slice-workflow.md#slice-reconciliation) are met:
+record when the [slice criteria](workflow/verification.md#slice-reconciliation) are met:
 
 ```bash
 gh issue comment 25 --body-file /tmp/slice-completion.md
@@ -119,7 +119,7 @@ gh pr checks
 ```
 
 Use `--draft` for unfinished work. Follow
-[publication and integration](slice-workflow.md#publication-and-integration)
+[publication and integration](workflow/publish-and-close.md#publication-and-integration)
 for readiness and closing references. Review feedback is handled on the same
 branch; material design changes return to the design phase.
 
@@ -138,7 +138,7 @@ If the issue belongs to Projects, follow
 
 ## Integrate and Clean Up
 
-Apply the workflow's [integration conditions](slice-workflow.md#publication-and-integration)
+Apply the workflow's [integration conditions](workflow/publish-and-close.md#publication-and-integration)
 before running a merge command. After explicit authorization and required checks
 and review, an example squash merge is:
 
@@ -176,5 +176,5 @@ git branch -d issue-25-contributor-commands
 If `-d` fails after a squash merge, follow the preservation checks in
 [branch cleanup](github-workflow.md#branch-cleanup) before substituting `-D`.
 Record delivery and any board update. Issue closure follows
-[whole-issue completion](slice-workflow.md#whole-issue-completion); do not infer
+[whole-issue completion](workflow/publish-and-close.md#whole-issue-completion); do not infer
 it from merge or branch deletion.

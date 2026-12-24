@@ -36,7 +36,7 @@ inapplicable discovery dimensions. A proposal is a draft until explicitly accept
 
 ## Parent Coverage and Slice Plan
 
-Use one parent checklist under [requirement coverage](../slice-workflow.md#requirement-coverage).
+Use one parent checklist under [requirement coverage](../workflow/planning.md#requirement-coverage).
 
 ```markdown
 ## Requirement coverage
@@ -59,14 +59,14 @@ Use one parent checklist under [requirement coverage](../slice-workflow.md#requi
 ```
 
 When promoting a slice to a sub-issue, use the
-[ownership split](../slice-workflow.md#lightweight-slice-checklist): keep the
+[ownership split](../workflow/planning.md#lightweight-slice-checklist): keep the
 parent's summary, coverage, status, obligations, and links; move detailed
 execution records to the sub-issue.
 
 ## Design and Acceptance
 
 Use for proposals and accepted designs under
-[interface design review](../slice-workflow.md#interface-design-review).
+[interface design review](../workflow/design-review.md#interface-design-review).
 Do not label a proposal accepted until the maintainer has accepted it.
 
 ~~~markdown
@@ -96,7 +96,7 @@ Do not label a proposal accepted until the maintainer has accepted it.
 ~~~
 
 After explicit acceptance, fill all fields below. Follow the publication rules
-in [Interface Design Review](../slice-workflow.md#interface-design-review).
+in [Interface Design Review](../workflow/design-review.md#interface-design-review).
 For material contract changes, also use the [revision format](#material-revision).
 Publish the design block and this acceptance block together in one comment.
 
@@ -138,7 +138,7 @@ Keep record ownership consistent with
 
 ## Slice Completion
 
-Use after [integration and reconciliation](../slice-workflow.md#slice-reconciliation).
+Use after [integration and reconciliation](../workflow/verification.md#slice-reconciliation).
 That section defines the evidence to include or link. This records slice execution,
 not issue closure. It replaces separate verification and reconciliation comments.
 
