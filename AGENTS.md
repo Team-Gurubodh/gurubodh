@@ -10,9 +10,9 @@ Follow maintainer instructions when they apply. For each kind of work, this file
 | Source | Owns |
 | --- | --- |
 | This file | Entry route, authority, and essential repository rules |
-| [Slice workflow](docs/development/slice-workflow.md) and its [phase files](docs/development/workflow/), which have the same authority | Github Issue lifecycle, collaboration, approval gates, coverage, verification, handoffs, and completion |
+| [Slice workflow](docs/development/slice-workflow.md) and its [phase files](docs/development/workflow/), which have the same authority | GitHub issue lifecycle, collaboration, approval gates, coverage, verification, handoffs, and completion |
 | Relevant GitHub issue and discussion | Complete task scope, accepted designs, execution decisions, and evidence |
-| Applicable technical references | Architecture, schemas, interfaces, and component command . Seek permission from the maintainer before reading these documents. Exception: the [how-it-works guide](docs/components/README.md) of a component the issue touches may be read without asking.|
+| Applicable technical references | Architecture, schemas, interfaces, and component commands. Read what is relevant, without asking, but never instead of reading the code: documentation can lag behind it.|
 | [GitHub conventions](docs/development/github-workflow.md) | Issue, branch, commit, PR, and cleanup mechanics |
 
 Skills, templates, tutorials, and indexes support these sources; they do not
@@ -40,7 +40,7 @@ skill discovery. Read only the technical references relevant to the task:
 | --- | --- |
 | Project map and commands | [README.md](README.md) |
 | Documentation or component guide | [docs/README.md](docs/README.md) |
-| Targeted architecture and decision context | Start from the issue, accepted design, latest handoff, and relevant implementation. Do not routinely read [Architecture](docs/architecture.md) or browse [ADRs](docs/adr/README.md) and [decision records](docs/decisions/README.md). Consult a specific section or record when the issue or accepted design identifies it as applicable, or when a concrete unresolved question requires it.Ask maintainer if in doubt. |
+| Architecture and decision context | Start from the issue, accepted design, latest handoff, and code. Read the relevant parts of [Architecture](docs/architecture.md), [ADRs](docs/adr/README.md), and [decision records](docs/decisions/README.md); do not browse them routinely. |
 | Scope, roadmap, or priority decision | [Goals](docs/goals.md) |
 | Behavior near a known constraint | [Limitations](docs/limitations.md) |
 | How a touched component works internally | Its [how-it-works guide](docs/components/README.md), when one exists |
@@ -55,7 +55,7 @@ skill discovery. Read only the technical references relevant to the task:
   user changes unless explicitly instructed otherwise.
 - Keep secrets, credentials, real `.env` values, and local runtime data out of
   commits, documentation, and tool output.
-- Suggest documentation updates to maintainer when setup, architecture, decisions, workflows, schemas, or behavior changes. But seek permission to change the documenation before making changes. 
+- Suggest documentation updates to maintainer when setup, architecture, decisions, workflows, schemas, or behavior changes. But seek permission to change the documentation before making changes.
 - Add repo-local skills under `.agents/skills/` only for repeatable workflows
   that benefit from dedicated instructions, references, or helpers.
 

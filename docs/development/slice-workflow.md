@@ -3,201 +3,116 @@
 <record_type>workflow_guide</record_type>
 <status>active</status>
 
-This document defines the required process for GitHub issues. The [AGENTS.md](../../AGENTS.md)  file delegates this responsibility here. Supporting skills explain how to carry out activities for the slice workflow. Supporting skills do not introduce policy or approval gates.
+The required process for all GitHub issue work, delegated here by [AGENTS.md](../../AGENTS.md). The [phase files](workflow/) are part of this workflow. Skills explain how to carry it out; they add no policy or gates.
 
 ## Purpose
 
-This workflow serves two goals:
+1. **Controlled delivery.** Work stays within accepted scope, decisions carry explicit maintainer approval, and results are verified with recorded evidence.
+2. **Maintainer understanding.** Through each issue, the maintainer builds a working understanding of Gurubodh's components, abstractions, layers, and their interactions.
 
-1. **Controlled delivery.** Work stays within accepted scope, decisions carry
-   explicit maintainer approval, and results are verified with recorded evidence.
-2. **Maintainer understanding.** Through each issue, the maintainer builds and
-   keeps a working understanding of Gurubodh's components, abstractions, and
-   layers, and of how they interact.
+Both matter: approving something without understanding it passes a gate but misses the second goal. So when presenting requirements, designs, and results, explain the relevant parts of the system, not only the change, at a depth suited to the maintainer's familiarity. This shapes how work is discussed; it adds no gate.
 
-Treat both as outcomes of the collaboration. An approval given without
-understanding what was approved satisfies the gate but misses the second goal.
-When presenting requirements, designs, and results, explain the relevant parts
-of the system, not only the change, at a depth suited to the maintainer's
-familiarity with the area. This goal guides how work is presented and discussed;
-it adds no approval gate beyond those defined below.
+## How Work Moves
+
+An **issue** defines the whole scope. It is split into **slices**: bounded outcomes with explicit exclusions, mapped requirements, and acceptance criteria. Each slice moves through **phases**. Work happens in **sessions**, which start by restoring context and end with a handoff. A slice may take several sessions and a session may cover several slices. A handoff ends a session, even mid-phase; a phase change or short exchange does not. Ending a session completes no phase, slice, or issue.
 
 ## Reading Route
 
-Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. Before you start an activity, read the phase file named for it below, if any. Phase files are part of this workflow and have the same authority. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
+Read this file, then [slice-session](../../.agents/skills/slice-session/SKILL.md). Before an activity, read what its row names. Open `SKILL.md` files directly if you have no skill discovery. Read relevant technical and historical documentation as needed, but never instead of the code: where they disagree, the code shows what is implemented.
 
-| Activity | Read first | Skill and references |
+| Activity | Phase file | Skill and references |
 | --- | --- | --- |
-| Start, resume, or pause | None | [slice-session](../../.agents/skills/slice-session/SKILL.md); complete issue/discussion, accepted decisions, latest handoff; [session requirements](#session-entry-and-exit) |
-| Discover requirements and plan coverage | [`planning.md`](workflow/planning.md) | slice-session; [requirements and approval](#requirements-and-approval), [interview protocol](interview-protocol.md), [coverage](workflow/planning.md#requirement-coverage), applicable goals/contracts |
-| Review initial or materially changed design | [`design-review.md`](workflow/design-review.md) | [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md); [design contract](workflow/design-review.md#interface-design-review), existing implementation and applicable technical references |
-| Prepare tests and implement | [`verification.md`](workflow/verification.md) | [phase outcomes](#phase-outcomes), accepted design and questions; component README and relevant contracts/tests |
-| Verify and reconcile | [`verification.md`](workflow/verification.md) | [verification](workflow/verification.md#verification-and-delivery-status), [reconciliation](workflow/verification.md#slice-reconciliation); component verification commands and real integration boundaries |
-| Operate on issues, branches, commits, Projects, or PRs | None | [github-workflow](../../.agents/skills/github-workflow/SKILL.md), [GitHub conventions](github-workflow.md); optional [command tutorial](git-github-cli-workflow-tutorial.md) |
-| Publish, integrate, or close | [`publish-and-close.md`](workflow/publish-and-close.md) | github-workflow; [publication and integration](workflow/publish-and-close.md#publication-and-integration), [whole-issue completion](workflow/publish-and-close.md#whole-issue-completion) |
+| Start, resume, or pause | None | slice-session |
+| Requirements and coverage | [planning.md](workflow/planning.md) | slice-session, [interview protocol](interview-protocol.md) |
+| Design, or material design change | [design-review.md](workflow/design-review.md) | [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md) |
+| Tests, implementation, verification | [verification.md](workflow/verification.md) | Component guide and tests |
+| Issues, branches, commits, Projects, PRs | None | [github-workflow](../../.agents/skills/github-workflow/SKILL.md), [GitHub conventions](github-workflow.md) |
+| Publish, merge, or close | [publish-and-close.md](workflow/publish-and-close.md) | github-workflow |
 
-Use the required [record formats](templates/slice-records.md) for specifications, coverage, plan/design acceptance, slice completion, and handoffs. This workflow and its phase files outline this content. Formats are simple aids, not extra gates.
+Use the [record formats](templates/slice-records.md). They are aids, not extra gates.
 
 ### Gates
 
-These gates always apply. Their full rules are in the linked sections.
-
-- No implementation before the active slice's plan and design are accepted, published and verified. Material design changes return to design review. ([Interface Design Review](workflow/design-review.md#interface-design-review))
-- No merge, squash, rebase or integration into the target branch without explicit maintainer instruction. ([Publication and Integration](workflow/publish-and-close.md#publication-and-integration))
-- No issue closure until the maintainer confirms "implementation verified" and instructs closure. ([Whole-Issue Completion](workflow/publish-and-close.md#whole-issue-completion))
-
-## Core Terms and Their Relationship
-
-A GitHub issue defines the overall scope. Break that scope into slices, advance each slice through phases, and use sessions to do the work.
-
-
-| Term | Definition | When it is complete or ends |
-| --- | --- | --- |
-| Slice | A bounded unit of an issue's scope. It has a clear outcome, explicit exclusions, mapped requirements, and acceptance criteria. | Slice-Work is complete when you meet its acceptance criteria, record verification evidence, and reconcile its contribution to parent requirements in a slice-completion record. Delivery and issue closure are tracked separately. |
-| Phase | A named stage of work within a slice. It produces a required outcome that enables further work. Examples include Planning and Interface Design. | A phase ends when you meet its required outcome and any acceptance gate. Interface design always needs maintainer acceptance. You may mark other phases not applicable if you record a reason. New findings may require you to revisit a phase. |
-| Session | A work session by a contributor or agent. It starts when you restore context and state an intended outcome. It ends with a handoff when you pause work or transfer responsibility. | A session ends at the recorded stop or handoff point, even if the active phase or slice remains incomplete. |
-
-A session can span multiple phases or slices, and a single slice can cover several sessions. A chat exchange or phase transition alone does not end a session. Always record a handoff when pausing or transferring work; the session's last record can serve as the handoff (see [Session Entry and Exit](#session-entry-and-exit)). Finally, ending a session does not mark a phase, slice, or issue as complete.
+- **Design before code.** No implementation until the specification and the active slice's plan and design are accepted, published, and verified. A material change returns to design review.
+- **No merge without instruction.** Merging, squashing, rebasing, or otherwise integrating into the target branch needs explicit maintainer instruction.
+- **No closure without confirmation.** Close an issue only after the maintainer confirms "implementation verified" and instructs closure.
 
 ## Applicability
 
-This workflow is mandatory for all GitHub issue work in this repository, effective September 18, 2026. Apply it through every stage—from planning and implementation to verification, reconciliation, whole-issue review, and handoff. No task size or type makes it optional. You can scale phase outcomes to the task, but you must keep the mandatory design review and maintainer acceptance gate.
-
-Only an explicit maintainer instruction can grant a scoped workflow [exception](#exceptions). Even then, design-review protections still apply. Record any [exception](#exceptions) in the relevant GitHub issue.
-
-
-## Authoritative Records
-
-The parent GitHub issue and its discussion track all scope, progress, and verification records. Maintain the [coverage checklist](workflow/planning.md#requirement-coverage) there. Project board status simply reflects that progress; see [Projects tracking](github-workflow.md#projects-tracking).
-
-From your first session, record every session handoff as a comment in the GitHub issue. Post in the parent issue unless the slice has its own sub-issue. If it has a sub-issue, post the handoff there and link back to the parent's coverage checklist. Keep the parent issue updated with links to all sub-issue comments.
-
-Keep current slice designs, decisions, execution evidence, and handoffs in GitHub issues. When a slice has a sub-issue, follow the ownership split under [Lightweight Slice Checklist](workflow/planning.md#lightweight-slice-checklist). Do not keep duplicate execution records across the parent and sub-issue.
-
-Keep tentative proposals separate from accepted decisions. Maintain one current requirements coverage record in the parent issue. Record each complete design, decision, and verification result once in its owning issue. Future acceptance, completion, and handoff records should link to that source instead of repeating long narratives or evidence.
-
-Each record states its required current-state fields and what is new. Do not
-restate unchanged decisions, evidence, or questions. Handoffs and completion
-records do not list what they supersede; the latest one is current.
-
-**One record per milestone.** Post one comment for each milestone instead of
-splitting related content: an accepted design (see
-[Interface Design Review](workflow/design-review.md#interface-design-review)); a completed slice,
-covering verification, reconciliation, and completion (see
-[Slice Reconciliation](workflow/verification.md#slice-reconciliation)); and delivery, covering the merge
-and branch cleanup (see [Publication and Integration](workflow/publish-and-close.md#publication-and-integration)).
-A session that ends at a milestone uses that record as its handoff.
-
-A link alone cannot prove a new acceptance, verification result, or milestone. Always list the subject, version or revision, and current status next to the link.
-
-Recording an item once does not prevent you from replacing it with a consolidated version. Just name what it supersedes and keep the acceptance history under [requirements and approval](#requirements-and-approval). Once implemented, record lasting technical decisions into interface, schema, or decision documentation. Do not create competing copies of the scope.
+This applies to every GitHub issue, whatever its size or type, from September 18, 2026. Scale phase outcomes to the task, but never drop design review and acceptance. See [Exceptions](#exceptions).
 
 ## Requirements and Approval
 
-Before proposing new or modified scope, restore the issue discussion, accepted decisions, relevant docs, and code facts. Requirements discovery must cover the problem, user journey, success metrics, boundaries, inputs, outputs, failure behavior, constraints, and acceptance examples. Reuse known answers, ask about key gaps or contradictions, and explain any dimension that does not apply. Use [slice-session](../../.agents/skills/slice-session/SKILL.md) and the shared [interview protocol](interview-protocol.md) to conduct discovery.
+Before proposing new or changed scope, restore the issue discussion, accepted decisions, relevant docs, and code facts. Discovery covers the problem, user journey, success criteria, boundaries, inputs and outputs, failure behavior, constraints, and acceptance examples. Reuse known answers, ask about real gaps, and explain what does not apply.
 
-Present a versioned specification with stable requirement IDs, constraints, exclusions, acceptance criteria, examples, and categorized questions. The maintainer must explicitly approve this specification before you record it as accepted scope. A saved proposal remains a draft until approved. Silence, elapsed time, and draft publication do not count as acceptance.
-
-The specification states **what** to deliver. The implementation plan states **how** to deliver those requirements through slices, design, and verification. The maintainer must accept the active slice's plan and design, usually in a single confirmation naming both subjects and versions.
-
-If the plan was already accepted and has not changed, it does not need re-approval. However, you still need separate approval for the design. A roadmap assigns requirements to slices, but it does not approve a slice's design in advance.
-
-The normal sequence follows these steps:
+The **specification** states what to deliver: stable requirement IDs, constraints, exclusions, acceptance criteria, examples, and classified questions. The **plan and design** state how the active slice delivers its requirements. The order is:
 
 1. Accept and publish the specification.
-2. Accept and publish the active-slice plan and design.
-3. Prepare tests and begin implementation.
+2. Accept and publish the active slice's plan and design, usually in one confirmation naming both versions.
+3. Prepare tests and implement.
 
-When resuming work, reuse any valid recorded approvals for their stated scope. Then, pick up at the missing decision or phase.
+**What counts as approval.** Only the maintainer's explicit approval, for the version and scope named. Silence, elapsed time, and publishing a draft do not. Approving a specification or a roadmap does not approve any design. On resumption, reuse recorded approvals and continue from the missing step.
 
-If design discovery reveals a product question, pause affected design work. Return to the requirement and get approval for its revised spec before making dependent design decisions. Keep unrelated accepted decisions intact.
+**Changes.** A revision lists what changed, why, which record it replaces, and what approval it needs. Calling a material change a "clarification" does not avoid this. If design raises a product question, pause the affected work, get the revised requirement approved, and keep unrelated decisions.
 
-Each key revision must list:
-
-- The changed requirement IDs or decisions
-- The reason for the change
-- The record it replaces
-- The approval required
-
-Earlier approvals apply only to their original version and scope.
-
-Read back every acceptance record (specification, plan, and design) and every
-edit to an issue body, and compare it with your intended text. Check both the
-acceptance scope and any preserved content. For other comments, such as
-handoffs, completion records, and delivery notes, confirming that the post
-succeeded, for example by its returned comment URL, is enough. A failed write is unsaved. A failed read-back leaves publication unverified.
-
-If a write or read-back fails:
-
-- Save the exact text and its status locally.
-- Restore the current remote content.
-- Retry within your existing authorization.
-
-Keep accepted-but-unsaved discussion distinct from recorded acceptance. Do not start implementation until you publish and verify all required acceptance records.
+**Read-back.** After publishing an acceptance record or editing an issue body, read it back and compare it with your text, including content that should be preserved. For other comments, a returned URL is enough. If a write or read-back fails, the record is unsaved or unverified: save the text and its status locally, restore the remote content, and retry within your authorization. A decision accepted but not yet saved is not recorded acceptance.
 
 ### Handling Unanswered Questions
 
-Discover requirements with [slice-session](../../.agents/skills/slice-session/SKILL.md) and design with [slice-design-review](../../.agents/skills/slice-design-review/SKILL.md). Both share the [interview protocol](interview-protocol.md). The rules below show how unanswered questions impact dependent work and when discovery is complete enough to present a proposal.
+Separate facts, maintainer decisions, your recommendations, and assumptions. For each open question, name the affected work and classify it:
 
-For both requirements and design, separate facts, maintainer decisions, agent recommendations, and unresolved assumptions. Classify each open question, map affected dependencies, and state what can move forward:
+- **Blocking:** it can change behavior, contracts, or verification. Stop dependent work until it is resolved and approved.
+- **Nonblocking:** it cannot. Say why current work is independent and when the answer is needed. Reclassify if that changes.
 
-- A **blocking** question can alter behavior, contracts, or verification. It stops dependent design and implementation. Resolve it and get approval before starting that work.
-- A **nonblocking** question does not change the contract or verification of current work. Record why the work is independent and when you need the answer. Reclassify the question if its impact changes.
-
-An optional preference may include a proposed default, but silence does not make it an approved decision. Discovery ends once you can state, verify, and approve the design, and every remaining question has a classification, clear scope, and target resolution point.
-
+A proposed default for an optional preference is not a decision. Discovery ends when the result can be stated, verified, and approved, and every remaining question has a classification, scope, and resolution point.
 
 ## Phase Outcomes
 
 | Phase | Outcome needed to advance |
 | --- | --- |
-| Planning | Accepted specification; proposed slice outcome, exclusions, mapped requirements, acceptance criteria, uncertainties, and verification approach |
-| Interface design | Active-slice plan and concrete design explicitly accepted under [Interface Design Review](workflow/design-review.md#interface-design-review); acceptance scope, approved optional items, and classified questions published and verified before implementation |
-| Test preparation | Reviewable success/failure cases, independent expectations, fixtures, and verification commands; executable tests where appropriate |
-| Implementation | Reviewable changes satisfying the agreed contract, with relevant checks passing; an [implementation walkthrough](workflow/verification.md#implementation-walkthrough) given, or skipped at the maintainer's request |
-| Integration verification | Evidence using real applicable boundaries, reconciliation against parent requirements, and a slice-completion record; a session handoff only if the session also ends |
+| Planning | Accepted specification; slice outcome, exclusions, requirements, acceptance criteria, uncertainties, and verification approach |
+| Interface design | Plan and design accepted, published, and verified |
+| Test preparation | Success and failure cases, independent expectations, fixtures, and commands; executable tests where appropriate |
+| Implementation | Changes meet the contract, checks pass, and the walkthrough is given or waived |
+| Integration verification | Evidence from real boundaries, reconciliation with parent requirements, slice-completion record |
 
 ### Advancing Through Phases
 
-Advance only when you establish the current phase's outcome. Implementation requires settled acceptance criteria and contracts, recorded design approval, and a verification plan—all within the user's authorization. Honor dependency gates recorded in relevant issues before starting dependent work.
+Advance only when the current outcome is met, and respect dependencies recorded in related issues. Ask the maintainer about product choices, scope changes, and reserved decisions. Routine technical choices within an accepted design need no permission. Interface design is always required; another phase may be marked not applicable with a recorded reason, which does not remove required testing. New findings can reopen a phase.
 
-Ask the maintainer about unresolved product choices, scope changes, or reserved decisions. You do not need repeated permission for routine technical choices or progress within an accepted design. Other phases can be brief or marked not applicable if you record a reason under [Exceptions](#exceptions).
+For refactoring, define the behavior that must not change. Use mocks or fakes to isolate and to test failures, but test real validators, storage, and integration boundaries early: mocks alone do not prove integration. Scale checks to the change and follow the issue's verification requirements.
 
-For refactoring, clearly define the behavior that must remain unchanged. Use mocks or fakes to isolate dependencies and test failures where helpful. Use real validators, storage adapters, or integration boundaries early; mock agreement alone does not prove integration correctness. Scale your checks to the change and follow the issue's verification requirements.
+## Authoritative Records
+
+GitHub issues hold all scope, decisions, progress, evidence, and handoffs. Project board status only reflects them.
+
+- The parent issue holds one current [coverage checklist](workflow/planning.md#requirement-coverage). A slice with a sub-issue records its details and handoffs there; the parent links to them.
+- Record each design, decision, and verification result once, in its owning issue. Link to it afterwards.
+- Post **one comment per milestone**: accepted design, completed slice, delivery. A session ending there uses that comment as its handoff.
+- State what is new and the current status. Do not restate what is unchanged. The latest handoff or completion record is current; it need not list what it supersedes.
+- Next to a link, give its subject, version, and status. A link alone proves nothing.
+- Keep proposals distinct from accepted decisions. A consolidated record may replace an older one if it says so and keeps the acceptance history.
+- Once implemented, move lasting technical decisions into interface, schema, or decision documentation.
 
 ## Session Entry and Exit
 
-When you start, read the full primary issue, past discussion, accepted decisions, and latest handoff comment. Identify the current slice and phase, then state your session goal. Use existing decisions rather than re-opening them without new evidence.
+**Start:** read the issue and discussion, accepted decisions, and latest handoff. Name the slice, phase, and session goal. Do not reopen decisions without new evidence.
 
-When you finish, record a handoff in the issue listed under
-[Authoritative Records](#authoritative-records). If the session's last action
-posted a record, such as an acceptance, slice-completion, or delivery record,
-add a **Session ends** line and the handoff fields to that record instead of
-posting a separate comment. Otherwise, post a short handoff comment.
+**End:** record a handoff in the slice's issue. If the session's last action posted a record, add a **Session ends** line and the handoff fields to it; otherwise post a short comment. A handoff states:
 
-A handoff states: the active slice and phase; the work location (branch,
-commit, and PR, and whether changes are local, committed, or published); open
-blockers and pending maintainer decisions; and the exact next step. Add other
-fields, such as milestones, requirement status, or questions, only when they
-changed in this session. Clearly separate recorded acceptance from draft ideas,
-unsaved discussions, or unverified changes.
+- the slice and phase;
+- where the work is (branch, commit, PR; local, committed, or published);
+- blockers and pending maintainer decisions;
+- the exact next step.
 
-Summarize what changed in this session in a few lines and link to detailed
-records instead of repeating them. Include commands, results, verifiers, skips,
-and risks only if they are not recorded elsewhere. The handoff ends the session,
-even if you stop halfway through a phase; a short conversation or phase shift
-alone does not mark the end.
-
-If your session covered multiple slices, list each slice and its final state. Post the specific handoff details in each execution issue, and link shared context instead of repeating it. If you posted a slice-completion comment earlier in the session, link to it from the handoff instead of retyping the evidence.
+Add anything else only if it changed this session and is not recorded elsewhere. Keep accepted decisions separate from drafts and unverified changes. For several slices, give each its state in its own issue.
 
 ## Exceptions
 
-The maintainer may grant limited exceptions to this workflow, but interface design review and explicit approval remain mandatory under current policy. The agent cannot skip the review or mark that phase as not applicable. You can make individual review items optional only after asking for and receiving explicit maintainer approval. A general request to simplify the work does not remove this requirement.
+The maintainer may grant limited exceptions, but **design review and explicit acceptance cannot be skipped**. Individual design review items become optional only when you ask and the maintainer approves; a general request to simplify is not enough.
 
-For other exceptions, record the scope, any brief reason given, and the requirements that still apply in the relevant issue. The maintainer does not need to justify an exception. You may mark other phases as not applicable as a normal judgment with a recorded reason; this does not remove required testing or allow unverified claims of completion. Exceptions apply only to the specified work.
-
-Waiving this workflow does not automatically waive Issue-first, branch, testing, or merge rules; any override of those rules must be explicit.
+Record each exception and what still applies in the issue. No justification is required. An exception covers only its stated work, never permits unverified claims of completion, and does not waive issue-first, branch, testing, or merge rules unless it says so.
 
 ## Workflow Review
 
-Record proposed process improvements and their evidence in a relevant GitHub issue. Separate proposed changes from accepted ones. You must follow the current workflow until the maintainer explicitly approves a change or drops the requirement. Finishing a slice or issue does not change repository policy.
+Record proposed process improvements in an issue. The current workflow applies until the maintainer approves a change.
