@@ -24,7 +24,7 @@ it adds no approval gate beyond those defined below.
 
 ## Reading Route
 
-Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. Before you start an activity, read the phase file named for it below, if any. Phase files are part of this workflow and have the same authority. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read technical and historical references only when needed.
+Read this workflow, then read slice-session [skill](../../.agents/skills/slice-session/SKILL.md). Restore the issue context and select resources for the active phase. Before you start an activity, read the phase file named for it below, if any. Phase files are part of this workflow and have the same authority. If you do not know how to discover skills automatically, open the linked SKILL.md files directly. Read relevant technical and historical documentation as needed, but never instead of the code: where they disagree, the code shows what is implemented.
 
 | Activity | Read first | Skill and references |
 | --- | --- | --- |
